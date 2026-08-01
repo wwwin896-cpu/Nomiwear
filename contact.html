@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Nomiwear</title>
+<meta name="description" content="Get in touch with Nomiwear. Email us at info@nomiwear.com or reach out on social media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">nomiwear</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="index.html#technology">Technology</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="#">Try-On</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">&#9776;</button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div>
+    <div class="section-label">Get in Touch</div>
+    <h1 class="section-title">We'd Love to Hear From You</h1>
+    <p class="section-subtitle" style="margin-bottom:0;">Questions about our glasses? Partnership inquiries? Just want to say hi? Drop us a line.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <form class="contact-form" onsubmit="event.preventDefault();alert('Thank you for your message! We will get back to you within 24 hours.')">
+          <div class="form-group"><label for="name">Name *</label><input type="text" id="name" required placeholder="Your full name"></div>
+          <div class="form-group"><label for="email">Email *</label><input type="email" id="email" required placeholder="you@example.com"></div>
+          <div class="form-group"><label for="subject">Subject</label>
+            <select id="subject">
+              <option value="">Select a topic</option>
+              <option value="order">Order Inquiry</option>
+              <option value="product">Product Question</option>
+              <option value="partnership">Partnership / Wholesale</option>
+              <option value="press">Press & Media</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="message">Message *</label><textarea id="message" rows="6" required placeholder="Tell us how we can help..."></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;">Send Message</button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="contact-icon-item">&#9993;</div>
+          <div><h4>Email</h4><p><a href="mailto:info@nomiwear.com" style="color:var(--cyan);text-decoration:none;">info@nomiwear.com</a></p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-item">&#127758;</div>
+          <div><h4>Social Media</h4><p>Follow @nomiwear on all platforms for the latest drops and eye health tips.</p></div>
+        </div>
+        <div class="contact-social-links">
+          <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" class="btn-secondary" style="padding:8px 16px;font-size:0.85rem;">Instagram</a>
+          <a href="https://tiktok.com/@nomiwear" target="_blank" rel="noopener" class="btn-secondary" style="padding:8px 16px;font-size:0.85rem;">TikTok</a>
+          <a href="https://youtube.com/@nomiwear" target="_blank" rel="noopener" class="btn-secondary" style="padding:8px 16px;font-size:0.85rem;">YouTube</a>
+        </div>
+        <div class="contact-item" style="margin-top:32px;">
+          <div class="contact-icon-item">&#9200;</div>
+          <div><h4>Response Time</h4><p>We typically respond within 24 hours on business days.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">nomiwear</span>
+      <p>Tech eyewear for the digital generation. Smart lenses, modern design, accessible prices.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://tiktok.com/@nomiwear" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+        <a href="https://youtube.com/@nomiwear" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        <a href="https://x.com/nomiwear" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a>
+        <a href="https://discord.gg/nomiwear" target="_blank" rel="noopener" aria-label="Discord">DC</a>
+      </div>
+    </div>
+    <div class="footer-col"><h5>Shop</h5><ul><li><a href="products.html">Smart Glasses</a></li><li><a href="products.html">Blue Light</a></li><li><a href="products.html">Optical</a></li><li><a href="products.html">Sunglasses</a></li><li><a href="products.html">Accessories</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About Us</a></li><li><a href="index.html#technology">Technology</a></li><li><a href="blog.html">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+    <div class="footer-col"><h5>Support</h5><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">FAQ</a></li><li><a href="#">Shipping & Returns</a></li><li><a href="#">Warranty</a></li><li><a href="#">Virtual Try-On Guide</a></li></ul></div>
+    <div class="footer-newsletter">
+      <h5>Stay in the Loop</h5>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">New drops, eye health tips, and exclusive deals.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault();alert('Thanks for subscribing!')"><input type="email" placeholder="Your email" required><button type="submit">Subscribe</button></form>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Nomiwear. All rights reserved.</span><span><a href="#" style="color:var(--text-muted);text-decoration:none;">Privacy Policy</a> &middot; <a href="#" style="color:var(--text-muted);text-decoration:none;">Terms of Service</a> &middot; <a href="#" style="color:var(--text-muted);text-decoration:none;">Cookie Policy</a></span></div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
