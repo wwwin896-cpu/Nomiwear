@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <div class="bg-white w-full overflow-x-hidden">
+    <section class="max-w-2xl mx-auto px-6 pt-28 pb-20 text-center">
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-12">About Nomiwear</h1>
+      <div class="space-y-6 text-text-secondary leading-relaxed text-base">
+        <p>Nomiwear was born from a simple realisation: the 10+ hours we spend in front of screens every day deserve better eyewear. In 2024, our founder — a software engineer — set out to build frames that perform as beautifully as they look.</p>
+        <p>We combine aerospace-grade titanium with advanced lens technology to create eyewear that is lightweight, protective, and designed for the digital generation — from everyday blue light glasses to AI-powered smart glasses.</p>
+        <p>Since launch, we have shipped over 50,000 pairs across 40+ countries. Our mission is simple: help you see better, feel better, and look great doing it.</p>
+      </div>
+    </section>
+    <section class="bg-bg-alt px-6 py-20">
+      <div class="max-w-3xl mx-auto grid sm:grid-cols-3 gap-10 text-center">
+        {[
+          ['Science-first', 'Every lens technology is backed by clinical research.'],
+          ['Designed for life', 'Lightweight, durable frames that fit anywhere you go.'],
+          ['Honest pricing', 'Premium optics at fair prices. No markups, no gimmicks.'],
+        ].map(([t, d]) => (
+          <div>
+            <h3 class="text-xl font-semibold mb-3">{t}</h3>
+            <p class="text-sm text-text-secondary leading-relaxed">{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nomiwear — See Better. Live Smarter.</title>
+    <meta name="description" content="Tech eyewear for the digital generation — traditional glasses and AI-powered smart glasses." />
+    <link rel="icon" href="/logo-icon.jpg" />
+  </head>
+  <body>
+    <Header />
+    <CartDrawer />
+    <main class="min-h-screen w-full overflow-x-hidden">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

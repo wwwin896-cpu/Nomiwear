@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { client } from '../../lib/sanity';
+import type { Product } from '../../lib/mockData';
+
+export async function getStaticPaths() {
+  const data = await client.fetch<Product[]>('*[_type == "product"]');
+  return data.map(p => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const data = await client.fetch<Product[]>('*[_type == "product"]');
+const product = data.find(p => p.slug === slug);
+
+if (!product) return Astro.redirect('/products');
+---
+
+<BaseLayout>
+  <div class="bg-white w-full overflow-x-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 pt-24 pb-4">
+      <nav class="text-xs text-text-secondary">
+        <a href="/" class="hover:text-text-primary no-underline">Home</a> / <a href="/products" class="hover:text-text-primary no-underline">Shop Glasses</a> / <span>{product.name}</span>
+      </nav>
+    </div>
+    <section class="py-8 px-4">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="bg-bg-card aspect-square max-w-lg mb-6 flex items-center justify-center overflow-hidden">
+          <img src={product.images?.[0]?.url || '/images/logo-icon.jpg'} alt={product.name} class="object-contain p-8 max-h-full w-full" />
+        </div>
+      </div>
+    </section>
+    <section class="max-w-[600px] mx-auto px-4 pb-20">
+      <h1 class="text-2xl md:text-3xl font-bold mb-2">{product.name}</h1>
+      <p class="text-xl font-bold text-red mb-4">${product.price.toFixed(2)}</p>
+      <p class="text-sm text-text-secondary leading-relaxed mb-10">{product.description}</p>
+      <div class="mb-4 flex flex-wrap gap-2">
+        {product.tags.map(t => <span class="px-2 py-0.5 rounded text-xs bg-cyan/10 text-cyan">{t}</span>)}
+      </div>
+      <div class="mb-10">
+        <h3 class="text-sm font-semibold mb-4">Specifications</h3>
+        <div class="space-y-3 text-sm">
+          {[
+            ['Frame', product.frameMaterial],
+            ['Shape', product.frameShape],
+            ['Lens', product.lensOptions?.join(', ')],
+            ['Warranty', '1 Year'],
+          ].map(([k, v]) => (
+            <div class="flex justify-between py-2 border-b border-border last:border-0"><span class="text-text-secondary">{k}</span><span class="font-medium">{v}</span></div>
+          ))}
+        </div>
+      </div>
+      <button class="btn-primary w-full text-center border-none cursor-pointer">Add to Cart — ${product.price.toFixed(2)}</button>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { client } from '../../lib/sanity';
+import type { BlogPost } from '../../lib/mockData';
+
+const posts: BlogPost[] = await client.fetch<BlogPost[]>('*[_type == "post"] | order(publishedAt desc)');
+---
+
+<BaseLayout>
+  <div class="bg-white w-full overflow-x-hidden">
+    <section class="pt-24 pb-8 text-center px-4">
+      <h1 class="text-2xl md:text-3xl font-bold mb-2">The Nomiwear Journal</h1>
+      <p class="text-sm text-text-secondary">Deep dives into eye health, wearable tech, and digital wellness.</p>
+    </section>
+    <section class="pb-20 px-4">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts.map(p => (
+            <a href={`/blog/${p.slug}`} class="block group no-underline border border-border p-6 hover:border-text-primary transition-colors">
+              <span class="text-xs text-cyan font-medium mb-2 block">{p.category?.replace('-', ' ').toUpperCase()}</span>
+              <h2 class="text-lg font-semibold mb-2 group-hover:text-cyan transition-colors leading-snug">{p.title}</h2>
+              <p class="text-sm text-text-secondary mb-3 leading-relaxed">{p.excerpt}</p>
+              <p class="text-xs text-text-secondary">{p.publishedAt} · {p.author}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

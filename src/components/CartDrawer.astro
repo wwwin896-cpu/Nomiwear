@@ -1,0 +1,15 @@
+<!-- Cart Drawer (placeholder UI, wired with Alpine-style toggle) -->
+<div id="cart-overlay" class="fixed inset-0 bg-black/30 z-[60] hidden" onclick="this.classList.add('hidden'); document.getElementById('cart-drawer')?.classList.add('translate-x-full');"></div>
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+  <div class="flex items-center justify-between px-6 py-5 border-b border-border">
+    <h2 class="text-lg font-semibold">Your Cart</h2>
+    <button onclick="document.getElementById('cart-overlay')?.classList.add('hidden'); this.parentElement?.parentElement?.classList.add('translate-x-full');" class="text-text-secondary hover:text-text-primary text-xl bg-transparent border-none cursor-pointer">&times;</button>
+  </div>
+  <div class="flex-1 overflow-y-auto px-6 py-8">
+    <p class="text-text-secondary text-center">Your cart is empty.</p>
+    <p class="text-text-secondary text-sm text-center mt-2">Add some tech eyewear to get started.</p>
+    <div class="text-center mt-6">
+      <a href="/products" class="btn-primary no-underline">Shop Glasses</a>
+    </div>
+  </div>
+</div>
