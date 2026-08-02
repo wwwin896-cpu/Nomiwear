@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { client } from '../../lib/sanity';
+import type { BlogPost } from '../../lib/mockData';
+
+export async function getStaticPaths() {
+  const posts: BlogPost[] = await client.fetch<BlogPost[]>('*[_type == "post"]');
+  return posts.map(p => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const post: BlogPost | null = await client.fetch<BlogPost | null>(
+  '*[_type == "post" && slug.current == $slug][0]',
+  { slug }
+);
+
+if (!post) {
+  return new Response(null, { status: 302, headers: { Location: '/blog' } });
+}
+---
+
+<BaseLayout>
+  <div class="bg-white w-full overflow-x-hidden">
+    <article class="max-w-2xl mx-auto px-6 pt-28 pb-20">
+      <span class="text-xs text-cyan font-medium uppercase tracking-wide">{post.category?.replace('-', ' ')}</span>
+      <h1 class="text-2xl md:text-3xl font-bold mt-3 mb-4 leading-tight">{post.title}</h1>
+      <p class="text-sm text-text-secondary mb-8">{post.publishedAt} · By {post.author}</p>
+
+      <div class="text-base leading-relaxed text-text-secondary space-y-4">
+        <p class="text-text-primary text-lg leading-relaxed">{post.excerpt}</p>
+        <p>{post.body || 'Full article coming soon. Stay tuned for in-depth coverage on this topic.'}</p>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-border">
+        <a href="/blog" class="text-sm text-cyan font-medium no-underline">&larr; Back to Journal</a>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

@@ -16,7 +16,7 @@ export const mockProducts: Product[] = [
   {
     _id: '1', name: 'Nomi One Pro', slug: 'nomi-one-pro', price: 79, compareAtPrice: 99,
     category: 'traditional', subcategory: 'blue-light',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi One Pro' }],
+    images: [{ url: '/images/product-nomi-one-pro.jpg', alt: 'Nomi One Pro' }],
     description: 'Our flagship smart eyewear. AI-enhanced vision, all-day blue light protection, and aerospace-grade titanium frame.',
     features: ['Blue Light Filter', 'UV400', 'Photochromic', 'Titanium'],
     tags: ['blue-light', 'premium', 'photochromic'],
@@ -26,7 +26,7 @@ export const mockProducts: Product[] = [
   {
     _id: '2', name: 'Nomi Air', slug: 'nomi-air', price: 49,
     category: 'traditional', subcategory: 'optical',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi Air' }],
+    images: [{ url: '/images/product-nomi-air.jpg', alt: 'Nomi Air' }],
     description: 'Featherlight daily optical frames. TR90 material at just 19g — you will forget you are wearing them.',
     features: ['19g Weight', 'TR90 Frame', 'Blue Light'],
     tags: ['tr90', 'lightweight', 'optical'],
@@ -36,7 +36,7 @@ export const mockProducts: Product[] = [
   {
     _id: '3', name: 'Nomi Game', slug: 'nomi-game', price: 89,
     category: 'traditional', subcategory: 'gaming',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi Game' }],
+    images: [{ url: '/images/product-nomi-game.jpg', alt: 'Nomi Game' }],
     description: 'Built for gamers. Anti-glare coating, enhanced contrast optics, and zero-lag clarity.',
     features: ['Anti-Glare', 'Enhanced Contrast', 'Zero-Lag'],
     tags: ['gaming', 'anti-glare'],
@@ -46,7 +46,7 @@ export const mockProducts: Product[] = [
   {
     _id: '4', name: 'Nomi Shade', slug: 'nomi-shade', price: 59,
     category: 'traditional', subcategory: 'sunglasses',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi Shade' }],
+    images: [{ url: '/images/product-nomi-shade.jpg', alt: 'Nomi Shade' }],
     description: 'Fashion-forward sunglasses with polarized lenses and UV400 protection.',
     features: ['Polarized', 'UV400', 'Gradient Tint'],
     tags: ['sunglasses', 'polarized'],
@@ -56,7 +56,7 @@ export const mockProducts: Product[] = [
   {
     _id: '5', name: 'Nomi Lite', slug: 'nomi-lite', price: 39, compareAtPrice: 59,
     category: 'traditional', subcategory: 'blue-light',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi Lite' }],
+    images: [{ url: '/images/product-nomi-lite.jpg', alt: 'Nomi Lite' }],
     description: 'Affordable blue light protection without compromise. Lightweight frames, essential filtering.',
     features: ['Blue Light', 'Lightweight', 'Entry Level'],
     tags: ['blue-light', 'lightweight', 'entry'],
@@ -66,7 +66,7 @@ export const mockProducts: Product[] = [
   {
     _id: '6', name: 'Nomi Drive', slug: 'nomi-drive', price: 69,
     category: 'traditional', subcategory: 'driving',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi Drive' }],
+    images: [{ url: '/images/product-nomi-drive.jpg', alt: 'Nomi Drive' }],
     description: 'Night driving optimized eyewear. Anti-glare coating cuts headlight halos by 70%.',
     features: ['Anti-Glare', 'Yellow Tint', 'UV400'],
     tags: ['driving', 'anti-glare'],
@@ -76,7 +76,7 @@ export const mockProducts: Product[] = [
   {
     _id: '7', name: 'Nomi Vision Pro', slug: 'nomi-vision-pro', price: 299,
     category: 'ai', subcategory: 'ai',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi Vision Pro' }],
+    images: [{ url: '/images/product-nomi-vision-pro.jpg', alt: 'Nomi Vision Pro' }],
     description: 'Next-gen XR smart glasses with spatial computing, gesture control, and a 120" virtual display. Powered by the Nomi Neural Engine.',
     features: ['Spatial Computing', 'Gesture Control', '120" Virtual Display', 'Neural Engine'],
     tags: ['ai', 'xr', 'spatial-computing'],
@@ -86,7 +86,7 @@ export const mockProducts: Product[] = [
   {
     _id: '8', name: 'Nomi Vision Lite', slug: 'nomi-vision-lite', price: 199,
     category: 'ai', subcategory: 'ai',
-    images: [{ url: '/images/logo-icon.jpg', alt: 'Nomi Vision Lite' }],
+    images: [{ url: '/images/product-nomi-vision-lite.jpg', alt: 'Nomi Vision Lite' }],
     description: 'Affordable AI smart glasses with real-time translation, voice assistant, and all-day blue light protection.',
     features: ['Real-time Translation', 'Voice Assistant', 'Blue Light', '14h Battery'],
     tags: ['ai', 'translation', 'assistant'],

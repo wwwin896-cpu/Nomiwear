@@ -2,8 +2,14 @@
   command = "npm run build"
   publish = "dist"
 
+# ── Edge cache rules ──
 [[headers]]
   for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
@@ -11,3 +17,19 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# ── Redirects ──
+[[redirects]]
+  from = "/admin"
+  to = "/studio"
+  status = 301
+
+# ── Build webhook URL for Sanity CMS ──
+# After deploying, create a Sanity webhook pointing to:
+#   POST https://api.netlify.com/build_hooks/{YOUR_NETLIFY_BUILD_HOOK_ID}
+# This auto-rebuilds the site whenever content changes.
