@@ -12,7 +12,8 @@ const navLinks = [
   <div class="max-w-[1200px] mx-auto h-14 flex items-center justify-between px-4 gap-4">
     <!-- Logo -->
     <a href="/" class="flex items-center gap-2 flex-shrink-0 no-underline">
-      <span class="text-lg font-bold tracking-tight whitespace-nowrap text-text-primary dark:text-dark-text">nomiwear</span>
+      <img src="/logo.png" alt="Nomiwear" width="32" height="32" class="w-8 h-8 object-contain" />
+      <span class="text-xl font-bold tracking-tight whitespace-nowrap text-text-primary dark:text-dark-text">Nomiwear</span>
     </a>
 
     <!-- Search (desktop) -->
@@ -24,9 +25,9 @@ const navLinks = [
     </div>
 
     <!-- Desktop nav -->
-    <ul class="hidden md:flex items-center gap-5 flex-shrink-0">
+    <ul class="hidden md:flex items-center gap-6 flex-shrink-0">
       {navLinks.map((l) => (
-        <li><a href={l.href} class="text-xs text-text-secondary dark:text-dark-text2 hover:text-text-primary dark:hover:text-dark-text whitespace-nowrap no-underline">{l.label}</a></li>
+        <li><a href={l.href} class="text-base font-medium text-text-secondary dark:text-dark-text2 hover:text-text-primary dark:hover:text-dark-text whitespace-nowrap no-underline">{l.label}</a></li>
       ))}
       <li>
         <button id="theme-toggle" class="text-text-secondary dark:text-dark-text2 hover:text-text-primary border-none bg-transparent cursor-pointer text-base" aria-label="Toggle theme">
@@ -65,7 +66,7 @@ const navLinks = [
   <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-dark-bg border-t border-border dark:border-dark-border">
     <ul class="flex flex-col px-6 py-4 gap-4">
       {navLinks.map((l) => (
-        <li><a href={l.href} class="text-sm text-text-secondary dark:text-dark-text2 hover:text-text-primary no-underline block py-1">{l.label}</a></li>
+        <li><a href={l.href} class="text-base text-text-secondary dark:text-dark-text2 hover:text-text-primary no-underline block py-1">{l.label}</a></li>
       ))}
     </ul>
   </div>

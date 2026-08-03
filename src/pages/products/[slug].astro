@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import ShareButton from '../../components/ShareButton.astro';
 import { fetchProducts, fetchProduct } from '../../lib/sanity';
 import type { Product } from '../../lib/mockData';
 
@@ -92,7 +93,10 @@ const trustBadges = [
 
           <!-- CTA -->
           <button id="add-cart-btn" class="btn-primary w-full text-center border-none cursor-pointer mb-4">Add to Cart — ${product.price.toFixed(2)}</button>
-          <div class="text-center text-xs text-text-secondary dark:text-dark-text2">Free shipping over $50 · 30-day free returns</div>
+          <div class="text-center text-xs text-text-secondary dark:text-dark-text2 mb-4">Free shipping over $50 · 30-day free returns</div>
+
+          <!-- Social share -->
+          <ShareButton title={product.name} />
         </div>
       </div>
     </section>

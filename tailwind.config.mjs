@@ -14,7 +14,7 @@ export default {
         'text-tertiary': '#a0aec0',
         border: '#e2e8f0',
         'bg-card': '#f5f6f8',
-        'bg-alt': '#f7f8fa',
+        'bg-alt': '#f6f7f9',
         // dark mode
         dark: {
           bg: '#1a202c',
