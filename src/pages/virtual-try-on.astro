@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <div class="bg-bg-alt dark:bg-dark-bg min-h-screen w-full overflow-x-hidden">
+    <section class="max-w-2xl mx-auto px-4 pt-24 pb-20 text-center">
+      <div class="text-5xl mb-6">🪞</div>
+      <h1 class="text-2xl md:text-3xl font-bold mb-3">Virtual Try-On</h1>
+      <p class="text-sm text-text-secondary dark:text-dark-text2 max-w-md mx-auto mb-4">Try Nomiwear frames on your face in real time — no download needed.</p>
+      <p class="text-xs text-text-tertiary max-w-md mx-auto mb-8">This tool is being set up. For now, here's how to preview your frames:</p>
+
+      <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl p-6 mb-6 text-left fade-in">
+        <h2 class="text-sm font-semibold mb-3">How to preview your frames today:</h2>
+        <ol class="space-y-2 text-sm text-text-secondary dark:text-dark-text2 list-decimal pl-5">
+          <li>Open a product page</li>
+          <li>Note the frame shape (Round / Rectangle / Aviator / Cat-Eye)</li>
+          <li>Check your face shape guide in our blog to pick the best match</li>
+        </ol>
+      </div>
+
+      <div class="flex gap-3 justify-center flex-wrap">
+        <a href="/products" class="btn-primary no-underline">Shop Frames</a>
+        <a href="/blog" class="px-8 py-3 rounded-full border border-border hover:border-text-primary text-text-primary dark:text-dark-text transition-colors text-sm font-medium no-underline">Face Shape Guide</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

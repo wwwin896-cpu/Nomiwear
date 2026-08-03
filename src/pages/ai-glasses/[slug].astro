@@ -5,7 +5,7 @@ import type { Product } from '../../lib/mockData';
 
 export async function getStaticPaths() {
   const data = await client.fetch<Product[]>('*[_type == "product"]');
-  return data.map(p => ({ params: { slug: p.slug } }));
+  return data.filter(p => p.category === 'ai').map(p => ({ params: { slug: p.slug } }));
 }
 
 const { slug } = Astro.params;

@@ -2,21 +2,34 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CartDrawer from '../components/CartDrawer.astro';
+import FloatingCart from '../components/FloatingCart.astro';
+import AbandonPopup from '../components/AbandonPopup.astro';
 import '../styles/global.css';
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nomiwear — See Better. Live Smarter.</title>
-    <meta name="description" content="Tech eyewear for the digital generation — traditional glasses and AI-powered smart glasses." />
+    <title>Nomiwear — Prescription Sports & Cycling Glasses | UV400 Blue Light Eyewear</title>
+    <meta name="description" content="Prescription sports & cycling glasses with UV400 protection and blue light blocking. Virtual try-on, PD measurement, and worldwide shipping." />
     <link rel="icon" href="/logo-icon.jpg" />
+    <script>
+      // Apply theme + font size before paint (FOUC prevention)
+      try {
+        const t = localStorage.getItem('nw-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t ? t === 'dark' : prefersDark);
+        document.documentElement.setAttribute('data-fontsize', localStorage.getItem('nw-font') || 'md');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <Header />
     <CartDrawer />
+    <FloatingCart />
+    <AbandonPopup />
     <main class="min-h-screen w-full overflow-x-hidden">
       <slot />
     </main>

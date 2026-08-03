@@ -4,15 +4,30 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; overflow-x: hidden; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-size: 16px; /* base — A+/A- adjusts this */
+}
+
+/* Font size adjuster (A+ / A-) */
+html[data-fontsize="lg"] { font-size: 18px; }
+html[data-fontsize="xl"] { font-size: 20px; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #FFFFFF;
-  color: #333333;
-  line-height: 1.5;
+  background: #f7f8fa;
+  color: #2d3748;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode */
+html.dark body {
+  background: #1a202c;
+  color: #e2e8f0;
 }
 
 .btn-primary {
@@ -24,3 +39,10 @@ body {
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Soft shadow for product images (anti-glare) */
+.img-soft { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); }
+
+/* Fade-in utility */
+.fade-in { animation: fadeIn 0.4s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }

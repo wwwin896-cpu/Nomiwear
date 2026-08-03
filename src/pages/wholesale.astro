@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <div class="bg-bg-alt dark:bg-dark-bg min-h-screen w-full overflow-x-hidden">
+    <section class="max-w-3xl mx-auto px-4 pt-24 pb-20">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-cyan/10 text-cyan mb-4">B2B WHOLESALE</span>
+        <h1 class="text-2xl md:text-3xl font-bold mb-3">Nomiwear Wholesale</h1>
+        <p class="text-sm text-text-secondary dark:text-dark-text2 max-w-lg mx-auto">For cycling clubs, retail stores, and optical shops. Bulk pricing from 10+ pairs, custom lens options, and white-label programs.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4 mb-10 text-center">
+        {[
+          ['10+', 'Minimum order (pairs)'],
+          ['Up to 40%', 'Wholesale discount'],
+          ['30 Days', 'Net payment terms'],
+        ].map(([v, l]) => (
+          <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-xl p-6">
+            <p class="text-2xl font-bold text-cyan">{v}</p>
+            <p class="text-xs text-text-secondary dark:text-dark-text2 mt-1">{l}</p>
+          </div>
+        ))}
+      </div>
+
+      <form id="wholesale-form" class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl p-6 md:p-8 space-y-5">
+        <h2 class="text-base font-semibold">Request a Bulk Quote</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-text-secondary dark:text-dark-text2 mb-2">Your Name *</label>
+            <input required class="w-full px-4 py-3 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-lg text-sm outline-none focus:border-cyan" placeholder="Full name" />
+          </div>
+          <div>
+            <label class="block text-xs text-text-secondary dark:text-dark-text2 mb-2">Company / Club</label>
+            <input class="w-full px-4 py-3 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-lg text-sm outline-none focus:border-cyan" placeholder="Company name" />
+          </div>
+          <div>
+            <label class="block text-xs text-text-secondary dark:text-dark-text2 mb-2">Business Email *</label>
+            <input type="email" required class="w-full px-4 py-3 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-lg text-sm outline-none focus:border-cyan" placeholder="you@company.com" />
+          </div>
+          <div>
+            <label class="block text-xs text-text-secondary dark:text-dark-text2 mb-2">Estimated Quantity</label>
+            <select class="w-full px-4 py-3 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-lg text-sm outline-none focus:border-cyan">
+              <option>10–49 pairs</option><option>50–199 pairs</option><option>200–999 pairs</option><option>1000+ pairs</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-text-secondary dark:text-dark-text2 mb-2">Message</label>
+          <textarea rows="3" class="w-full px-4 py-3 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-lg text-sm outline-none focus:border-cyan resize-y" placeholder="Tell us about your needs — products, lens options, branding..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full border-none cursor-pointer">Request Quote</button>
+        <p id="wholesale-ok" class="text-xs text-green text-center hidden">✓ Request received. Our wholesale team will contact you within 24h.</p>
+      </form>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('wholesale-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('wholesale-ok')?.classList.remove('hidden');
+    e.target.querySelector('button').disabled = true;
+  });
+</script>

@@ -1,189 +1,210 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { client } from '../lib/sanity';
+import { fetchProducts, fetchPosts } from '../lib/sanity';
 import type { Product, BlogPost } from '../lib/mockData';
 
-const query = `*[_type == "product"] | order(_createdAt desc) [0...24]`;
-const products: Product[] = (await client.fetch<Product[]>(query)) || [];
-
+const products = await fetchProducts();
+const posts = await fetchPosts();
 const traditional = products.filter(p => p.category === 'traditional');
 const aiGlasses = products.filter(p => p.category === 'ai');
 
-const reviews = [
-  { name: 'Shannon', title: 'Easy to buy', body: 'Fantastic glasses and service! Easy to find stylish frames at great prices.' },
-  { name: 'Benjamin', title: 'Excellent quality', body: 'First time ordering online — incredible experience. Same quality, fraction of the price.' },
-  { name: 'Haru', title: 'Fast shipping', body: "Wasn't expecting my glasses to arrive so quick. Shipped within hours." },
-  { name: 'Victoria', title: 'Affordable', body: 'Best styles at the best price. So worth it compared to the eye doctor.' },
-  { name: 'Pota', title: 'Great service', body: 'Excellent quality. Quick to respond and very professional.' },
-  { name: 'Jewels', title: 'Correct Prescription', body: 'These frames are perfect! No issues with online prescriptions.' },
+const categories = [
+  { label: 'Cycling Sunglasses', icon: '🚴', desc: 'Sports frames with UV400', href: '/products?cat=sunglasses' },
+  { label: 'Blue Light Glasses', icon: '💻', desc: 'For long screen sessions', href: '/products?cat=blue-light' },
+  { label: 'Prescription Frames', icon: '👓', desc: 'Optical-ready, any Rx', href: '/products?cat=optical' },
+  { label: 'Fit-Over Glasses', icon: '🛡️', desc: 'Wear over your own frames', href: '/products?cat=optical' },
+  { label: 'Replacement Lenses', icon: '🔧', desc: 'Swap lenses, keep frames', href: '/products?cat=driving' },
 ];
 
-const collections = [
-  { title: 'Digital Nomad Collection', desc: 'Ultra-lightweight frames for the remote worker — all-day comfort.', tag: 'blue-light', products: traditional.slice(0, 4) },
-  { title: 'Pro Gamer Collection', desc: 'Zero-lag clarity with enhanced contrast. Every frame hits different.', tag: 'gaming', products: traditional.slice(2, 6) },
+const faqs = [
+  { q: 'How do I read my prescription?', a: 'The prescription has S (sphere), C (cylinder), and PD (pupillary distance). Upload it during checkout and we handle the rest.' },
+  { q: 'How do I measure my PD?', a: 'Use our free PD tool at /tools/pd — measure in 30 seconds with a standard card, no ruler needed.' },
+  { q: 'What if my glasses arrive damaged?', a: 'We replace any damaged item free within 30 days. Photos to support@nomiwear.com and a replacement ships within 48h.' },
+  { q: 'What is your return policy?', a: '30-day free returns, no questions asked. Refunds processed within 3 business days of receipt.' },
 ];
 ---
 
 <BaseLayout>
-  <div class="bg-white w-full overflow-x-hidden">
+  <div class="bg-bg-alt dark:bg-dark-bg w-full overflow-x-hidden">
 
-    <!-- ═══ 1. Top Bar ═══ -->
-    <div class="text-xs text-text-secondary text-center py-2.5 bg-bg-alt">Free Shipping over $69 | Code: <span class="text-red font-bold">NEW15</span></div>
+    <!-- ═══ 1. TOP BAR ═══ -->
+    <div class="text-xs text-text-secondary dark:text-dark-text2 text-center py-2.5 bg-white dark:bg-dark-card border-b border-border dark:border-dark-border">
+      Free Shipping Over $50 | 30-Day Returns | Code: <span class="text-red font-bold">NEW15</span>
+    </div>
 
-    <!-- ═══ 2. Nav via Header ═══ -->
-
-    <!-- ═══ 3. Hero ═══ -->
-    <section class="py-16 md:py-28 text-center px-4">
-      <p class="text-xs text-text-secondary uppercase tracking-wide mb-4">NEW SEASON 2026</p>
-      <h1 class="text-2xl md:text-4xl font-bold tracking-tight mb-4">See Better. Live Smarter.</h1>
-      <p class="text-sm text-text-secondary max-w-md mx-auto mb-10">Tech eyewear engineered for the digital generation. Traditional glasses, AI smart glasses, and everything in between.</p>
-      <div class="flex gap-3 justify-center flex-wrap">
-        <a href="/products" class="btn-primary no-underline">Shop Glasses</a>
-        <a href="/ai-glasses" class="text-sm font-medium border border-border px-8 py-3 rounded-full hover:border-text-primary text-text-primary no-underline transition-colors">Explore AI Glasses</a>
+    <!-- ═══ 2. HERO — 3-second hook ═══ -->
+    <section class="py-16 md:py-24 px-4 text-center relative overflow-hidden">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-2xl md:text-4xl font-bold tracking-tight mb-4 leading-snug">
+          Prescription Sports &amp; Cycling Glasses<br />
+          <span class="gradient-text">UV400 Blue Light Block Eyewear</span>
+        </h1>
+        <p class="text-sm text-text-secondary dark:text-dark-text2 max-w-lg mx-auto mb-8">
+          Ride longer. Code better. See clearly. Optical-grade frames with interchangeable sports lenses and blue light protection.
+        </p>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <a href="/products" class="btn-primary no-underline">Shop Frames</a>
+          <a href="/virtual-try-on" class="px-8 py-3 rounded-full border-2 border-cyan text-cyan font-medium text-sm hover:bg-cyan hover:text-white transition-colors no-underline">🪞 Virtual Try On</a>
+        </div>
+      </div>
+      <!-- Hero image area -->
+      <div class="max-w-4xl mx-auto mt-10 aspect-[16/8] bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl overflow-hidden flex items-center justify-center">
+        <div class="text-center py-10">
+          <div class="text-6xl mb-3">🏔️</div>
+          <p class="text-xs text-text-tertiary">Ride-ready eyewear — photo coming soon</p>
+        </div>
       </div>
     </section>
 
-    <!-- ═══ 4. Bestsellers ═══ -->
-    <section class="py-16 px-4">
+    <!-- ═══ 3. CATEGORY QUICK ACCESS (5) ═══ -->
+    <section class="py-10 px-4 border-t border-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto">
+        <h2 class="text-lg font-bold mb-5">Shop by Category</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {categories.map(c => (
+            <a href={c.href} class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-xl p-4 text-center hover:border-cyan transition-colors no-underline group">
+              <div class="text-2xl mb-2">{c.icon}</div>
+              <p class="text-sm font-semibold text-text-primary dark:text-dark-text group-hover:text-cyan transition-colors">{c.label}</p>
+              <p class="text-[10px] text-text-tertiary mt-1">{c.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 4. BESTSELLERS ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border">
       <div class="max-w-[1200px] mx-auto">
         <div class="flex items-end justify-between mb-6">
-          <h2 class="text-xl md:text-2xl font-bold">Bestsellers</h2>
-          <div class="hidden sm:flex items-center gap-2 text-xs">
-            <span class="text-red font-bold">40% Off Frames</span>
-            <span class="text-text-secondary">+ 30% Off Lenses</span>
-          </div>
+          <h2 class="text-lg md:text-xl font-bold">Bestsellers</h2>
+          <a href="/products" class="text-sm text-cyan font-medium no-underline">Shop More &gt;</a>
         </div>
         <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4">
           {traditional.slice(0, 6).map(p => <ProductCard product={p} compact />)}
         </div>
-        <div class="mt-6 text-right"><a href="/products" class="text-sm text-cyan font-medium no-underline">Shop More &gt;</a></div>
       </div>
     </section>
 
-    <!-- ═══ 5. Category ═══ -->
-    <section class="py-16 px-4 border-t border-border">
+    <!-- ═══ 5. EDUCATIONAL CONTENT — keeps users browsing ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border bg-white dark:bg-dark-card">
       <div class="max-w-[1200px] mx-auto">
-        <h2 class="text-xl md:text-2xl font-bold mb-6">For Every Look, For Everyone</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <h2 class="text-lg md:text-xl font-bold mb-2">Guides &amp; Lens Science</h2>
+        <p class="text-xs text-text-secondary dark:text-dark-text2 mb-6">Learn before you buy — the more you know, the better your frames.</p>
+        <div class="grid sm:grid-cols-3 gap-4">
           {[
-            { label: "Women's Glasses", href: '/products?cat=optical' },
-            { label: "Men's Glasses", href: '/products?cat=blue-light' },
-            { label: 'Sunglasses', href: '/products?cat=sunglasses' },
-          ].map(c => (
-            <a href={c.href} class="group relative aspect-[4/5] overflow-hidden bg-bg-alt no-underline">
-              <div class="absolute inset-0 bg-black/5 flex items-end justify-center p-4">
-                <span class="font-semibold text-sm">{c.label} &gt;</span>
-              </div>
+            { t: 'Face Shape Guide', d: 'Round, square, oval, heart — which frame suits you?', href: '/blog' },
+            { t: 'Polarized vs Transition vs Blue Light', d: 'What each lens type does and when to choose it.', href: '/blog' },
+            { t: 'Read Your Prescription', d: 'S, C, PD decoded — in 60 seconds.', href: '/tools/pd' },
+          ].map(g => (
+            <a href={g.href} class="border border-border dark:border-dark-border rounded-xl p-5 hover:border-cyan transition-colors no-underline bg-bg-alt dark:bg-dark-elevated">
+              <p class="text-sm font-semibold text-text-primary dark:text-dark-text mb-2">{g.t}</p>
+              <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed">{g.d}</p>
+              <p class="text-xs text-cyan font-medium mt-3">Read More &gt;</p>
             </a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- ═══ 6. Features ═══ -->
-    <section class="py-16 px-4 border-t border-border">
+    <!-- ═══ 6. UGC — community proof ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border">
       <div class="max-w-[1200px] mx-auto">
-        <h2 class="text-xl md:text-2xl font-bold mb-6">For Every Moment, For Every View</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            { label: 'Blue Light Glasses', href: '/products?cat=blue-light' },
-            { label: 'Gaming Glasses', href: '/products?cat=gaming' },
-            { label: 'Progressive Glasses', href: '/products?cat=driving' },
-            { label: 'AI Smart Glasses', href: '/ai-glasses' },
-          ].map(c => (
-            <a href={c.href} class="group relative aspect-[2/1] overflow-hidden bg-bg-alt no-underline">
-              <div class="absolute inset-0 flex items-end p-4">
-                <span class="font-semibold text-sm">{c.label} &gt;</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 7. Collections ═══ -->
-    {collections.map((col) => (
-      <section class="py-16 px-4 border-t border-border overflow-x-hidden">
-        <div class="max-w-[1200px] mx-auto">
-          <h2 class="text-xl md:text-2xl font-bold mb-2">{col.title}</h2>
-          <p class="text-sm text-text-secondary mb-6 max-w-lg">{col.desc}</p>
-          <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4">
-            {col.products.map(p => <ProductCard product={p} compact />)}
-          </div>
-          <div class="mt-6 text-right"><a href={`/collections?cat=${col.tag}`} class="text-sm text-cyan font-medium no-underline">View More &gt;</a></div>
-        </div>
-      </section>
-    ))}
-
-    <!-- ═══ 8. AI Glasses Section (Viture-style) ═══ -->
-    <section class="py-16 md:py-20 px-4 border-t border-border bg-bg-alt">
-      <div class="max-w-[1200px] mx-auto">
-        <div class="text-center mb-10">
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-cyan/10 text-cyan mb-4">AI POWERED</span>
-          <h2 class="text-xl md:text-3xl font-bold mb-4">The Future of Eyewear Is Here</h2>
-          <p class="text-sm text-text-secondary max-w-lg mx-auto mb-8">Spatial computing, real-time translation, and AI-enhanced vision — wear the future on your face.</p>
-          <a href="/ai-glasses" class="btn-primary no-underline">Explore AI Glasses</a>
-        </div>
-        <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4 justify-center">
-          {aiGlasses.map(p => <ProductCard product={p} compact />)}
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12 text-center">
-          {[
-            { icon: '🧠', title: 'Spatial Computing', desc: '120" virtual display with 3DoF head tracking for immersive experiences.' },
-            { icon: '🗣️', title: 'AI Voice Assistant', desc: 'Real-time translation, voice commands, and smart notifications.' },
-            { icon: '🎮', title: 'Gaming & Entertainment', desc: 'Zero-lag wireless streaming for AAA gaming and cinema-grade movies.' },
-          ].map(f => (
-            <div>
-              <div class="text-3xl mb-3">{f.icon}</div>
-              <h4 class="font-semibold mb-2">{f.title}</h4>
-              <p class="text-xs text-text-secondary leading-relaxed">{f.desc}</p>
+        <h2 class="text-lg md:text-xl font-bold mb-2">#NomiwearOnTheRoad</h2>
+        <p class="text-xs text-text-secondary dark:text-dark-text2 mb-6">Real riders, real frames — tag @nomiwear to get featured.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {[1, 2, 3, 4].map(i => (
+            <div class="aspect-square bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-xl flex items-center justify-center">
+              <span class="text-3xl opacity-30">🚴</span>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- ═══ 9. New Arrivals ═══ -->
-    <section class="py-16 px-4 border-t border-border">
+    <!-- ═══ 7. "YOU MAY ALSO LIKE" — related browsing ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border bg-white dark:bg-dark-card">
       <div class="max-w-[1200px] mx-auto">
-        <h2 class="text-xl md:text-2xl font-bold mb-6">New Arrivals</h2>
+        <h2 class="text-lg md:text-xl font-bold mb-2">You May Also Like</h2>
+        <p class="text-xs text-text-secondary dark:text-dark-text2 mb-6">Complete your kit — pairs perfectly with your ride.</p>
+        <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4">
+          {traditional.slice(2, 6).map(p => <ProductCard product={p} compact />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 8. AI GLASSES SECTION ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border bg-gradient-to-br from-green/5 via-cyan/5 to-blue/5 dark:from-dark-card dark:via-dark-card dark:to-dark-card">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="text-center mb-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-cyan/10 text-cyan mb-4">AI POWERED</span>
+          <h2 class="text-lg md:text-2xl font-bold mb-2">The Future of Eyewear Is Here</h2>
+          <p class="text-sm text-text-secondary dark:text-dark-text2 max-w-lg mx-auto mb-6">Spatial computing, real-time translation, AI vision — wear the future.</p>
+          <a href="/ai-glasses" class="btn-primary no-underline">Explore AI Glasses</a>
+        </div>
+        <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4 justify-start md:justify-center">
+          {aiGlasses.map(p => <ProductCard product={p} compact />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 9. NEW ARRIVALS ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto">
+        <h2 class="text-lg md:text-xl font-bold mb-6">New Arrivals</h2>
         <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4">
           {traditional.slice(4, 8).map(p => <ProductCard product={p} compact />)}
         </div>
-        <div class="mt-6 text-right"><a href="/products" class="text-sm text-cyan font-medium no-underline">Shop More &gt;</a></div>
       </div>
     </section>
 
-    <!-- ═══ 10. Reviews ═══ -->
-    <section class="py-16 px-4 border-t border-border">
-      <div class="max-w-[1200px] mx-auto">
-        <h2 class="text-xl md:text-2xl font-bold text-center mb-2">Nomiwear &amp; Me</h2>
-        <p class="text-sm text-text-secondary text-center mb-8">New to Nomiwear? Have a look at these reviews shared by our customers.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reviews.map(r => (
-            <div class="text-center px-2">
-              <div class="w-12 h-12 bg-bg-alt rounded-full flex items-center justify-center mx-auto mb-3 text-text-secondary text-xs font-semibold">{r.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}</div>
-              <p class="font-semibold text-sm mb-1">{r.name}</p>
-              <p class="text-xs text-cyan font-medium mb-2">{r.title}</p>
-              <p class="text-xs text-text-secondary leading-relaxed">{r.body}</p>
-            </div>
+    <!-- ═══ 10. FAQ — overcomes purchase objections ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border bg-white dark:bg-dark-card">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-lg md:text-xl font-bold text-center mb-6">Common Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f, i) => (
+            <details class="border border-border dark:border-dark-border rounded-xl overflow-hidden group">
+              <summary class="p-4 flex items-center justify-between cursor-pointer font-medium text-sm text-text-primary dark:text-dark-text list-none">
+                {f.q}
+                <span class="text-text-tertiary text-xs transition-transform group-open:rotate-180">▼</span>
+              </summary>
+              <div class="px-4 pb-4 text-sm text-text-secondary dark:text-dark-text2 leading-relaxed">{f.a}</div>
+            </details>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- ═══ 11. Newsletter ═══ -->
-    <section class="py-16 px-4 bg-bg-alt">
+    <!-- ═══ 11. BLOG PREVIEW ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="flex items-end justify-between mb-6">
+          <h2 class="text-lg md:text-xl font-bold">From the Journal</h2>
+          <a href="/blog" class="text-sm text-cyan font-medium no-underline">View All &gt;</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {posts.slice(0, 3).map(p => (
+            <a href={`/blog/${p.slug}`} class="border border-border dark:border-dark-border rounded-xl p-5 hover:border-cyan transition-colors no-underline bg-white dark:bg-dark-card">
+              <span class="text-[10px] text-cyan font-medium uppercase">{p.category?.replace('-', ' ')}</span>
+              <h3 class="text-sm font-semibold text-text-primary dark:text-dark-text mt-2 mb-2 leading-snug">{p.title}</h3>
+              <p class="text-xs text-text-tertiary">{p.publishedAt}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 12. NEWSLETTER ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border">
       <div class="max-w-md mx-auto text-center">
-        <h2 class="text-xl font-bold mb-2">Join Us Now &amp; Get 15% Off</h2>
-        <p class="text-xs text-text-secondary mb-6">Update me on latest styles &amp; deals</p>
+        <h2 class="text-lg md:text-xl font-bold mb-2">Join Us Now &amp; Get 15% Off</h2>
+        <p class="text-xs text-text-secondary dark:text-dark-text2 mb-6">Deals, new drops, and eye-care tips. No spam.</p>
         <div class="flex gap-2 max-w-[400px] mx-auto">
-          <input type="email" placeholder="Your email address" class="flex-1 min-w-0 px-4 py-3 bg-white border border-border text-sm outline-none focus:border-cyan transition-colors" />
+          <input type="email" placeholder="Your email" class="flex-1 min-w-0 px-4 py-3 bg-white dark:bg-dark-elevated border border-border dark:border-dark-border rounded-full text-sm outline-none focus:border-cyan text-text-primary dark:text-dark-text" />
           <button class="btn-primary flex-shrink-0 whitespace-nowrap border-none cursor-pointer">Subscribe</button>
         </div>
       </div>
     </section>
-
   </div>
 </BaseLayout>

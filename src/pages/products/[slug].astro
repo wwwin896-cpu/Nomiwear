@@ -1,55 +1,151 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { client } from '../../lib/sanity';
+import ProductCard from '../../components/ProductCard.astro';
+import { fetchProducts, fetchProduct } from '../../lib/sanity';
 import type { Product } from '../../lib/mockData';
 
 export async function getStaticPaths() {
-  const data = await client.fetch<Product[]>('*[_type == "product"]');
-  return data.map(p => ({ params: { slug: p.slug } }));
+  const data = await fetchProducts();
+  return data.filter(p => p.category === 'traditional').map(p => ({ params: { slug: p.slug } }));
 }
 
 const { slug } = Astro.params;
-const data = await client.fetch<Product[]>('*[_type == "product"]');
-const product = data.find(p => p.slug === slug);
+const product = await fetchProduct(slug!);
+const all = await fetchProducts();
+const related = all.filter(p => p.slug !== slug).slice(0, 4);
 
 if (!product) return Astro.redirect('/products');
+
+// Lens add-on options (modular upsell)
+const lensOptions = [
+  { name: 'Standard Lenses', price: 0, desc: 'Crystal clear, included' },
+  { name: 'Polarized', price: 30, desc: 'Cut glare — perfect for cycling' },
+  { name: 'Transition (Photochromic)', price: 40, desc: 'Auto darken outdoors' },
+  { name: 'Blue Light Blocking', price: 20, desc: 'Reduce digital eye strain' },
+  { name: 'Prescription Lenses', price: 35, desc: 'Any Rx, any axis' },
+];
+
+const trustBadges = [
+  { icon: '🛡️', label: 'UV400 Certified' },
+  { icon: '✅', label: 'CE Certified' },
+  { icon: '↩️', label: '30-Day Returns' },
+  { icon: '🌍', label: 'Worldwide Shipping' },
+  { icon: '🔒', label: 'SSL Secure' },
+];
 ---
 
 <BaseLayout>
-  <div class="bg-white w-full overflow-x-hidden">
+  <div class="bg-bg-alt dark:bg-dark-bg w-full overflow-x-hidden">
     <div class="max-w-[1200px] mx-auto px-4 pt-24 pb-4">
-      <nav class="text-xs text-text-secondary">
-        <a href="/" class="hover:text-text-primary no-underline">Home</a> / <a href="/products" class="hover:text-text-primary no-underline">Shop Glasses</a> / <span>{product.name}</span>
+      <nav class="text-xs text-text-secondary dark:text-dark-text2">
+        <a href="/" class="hover:text-text-primary no-underline">Home</a> / <a href="/products" class="hover:text-text-primary no-underline">Products</a> / <span>{product.name}</span>
       </nav>
     </div>
+
     <section class="py-8 px-4">
-      <div class="max-w-[1200px] mx-auto">
-        <div class="bg-bg-card aspect-square max-w-lg mb-6 flex items-center justify-center overflow-hidden">
-          <img src={product.images?.[0]?.url || '/images/logo-icon.jpg'} alt={product.name} class="object-contain p-8 max-h-full w-full" />
+      <div class="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-10 items-start">
+        <!-- Image -->
+        <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl aspect-square flex items-center justify-center overflow-hidden img-soft">
+          <img src={product.images?.[0]?.url || '/images/logo-icon.jpg'} alt={product.name} class="object-contain p-10 max-h-full w-full" loading="lazy" />
+        </div>
+
+        <!-- Info -->
+        <div>
+          <h1 class="text-2xl md:text-3xl font-bold mb-2">{product.name}</h1>
+          <p class="text-xl font-bold text-red mb-4">${product.price.toFixed(2)}</p>
+          <p class="text-sm text-text-secondary dark:text-dark-text2 leading-relaxed mb-6">{product.description}</p>
+
+          <!-- Trust badges -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            {trustBadges.map(b => (
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-dark-card border border-border dark:border-dark-border text-xs text-text-secondary dark:text-dark-text2">
+                <span>{b.icon}</span>{b.label}
+              </span>
+            ))}
+          </div>
+
+          <!-- Lens selection (modular upsell) -->
+          <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl p-5 mb-6">
+            <h3 class="text-sm font-semibold mb-4">Select Your Lenses</h3>
+            <div class="space-y-2">
+              {lensOptions.map(l => (
+                <label class="flex items-center justify-between p-3 border border-border dark:border-dark-border rounded-lg cursor-pointer hover:border-cyan transition-colors">
+                  <span class="flex items-center gap-3">
+                    <input type="radio" name="lens" class="accent-cyan" checked={l.price === 0} />
+                    <span>
+                      <span class="block text-sm font-medium">{l.name}</span>
+                      <span class="block text-xs text-text-tertiary">{l.desc}</span>
+                    </span>
+                  </span>
+                  <span class="text-sm font-semibold text-text-primary dark:text-dark-text">{l.price === 0 ? 'Included' : `+$${l.price}`}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Prescription upload guide -->
+          <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl p-5 mb-6">
+            <h3 class="text-sm font-semibold mb-2">Have a Prescription?</h3>
+            <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed mb-3">Upload your prescription during checkout, or manually enter S/C/AX values. New to this? Use our <a href="/tools/pd" class="text-cyan font-medium no-underline">PD tool</a> — it takes 30 seconds.</p>
+            <button class="text-xs px-4 py-2 rounded-full border border-cyan text-cyan hover:bg-cyan hover:text-white transition-colors border-none bg-transparent cursor-pointer font-medium">Upload Prescription</button>
+          </div>
+
+          <!-- CTA -->
+          <button id="add-cart-btn" class="btn-primary w-full text-center border-none cursor-pointer mb-4">Add to Cart — ${product.price.toFixed(2)}</button>
+          <div class="text-center text-xs text-text-secondary dark:text-dark-text2">Free shipping over $50 · 30-day free returns</div>
         </div>
       </div>
     </section>
-    <section class="max-w-[600px] mx-auto px-4 pb-20">
-      <h1 class="text-2xl md:text-3xl font-bold mb-2">{product.name}</h1>
-      <p class="text-xl font-bold text-red mb-4">${product.price.toFixed(2)}</p>
-      <p class="text-sm text-text-secondary leading-relaxed mb-10">{product.description}</p>
-      <div class="mb-4 flex flex-wrap gap-2">
-        {product.tags.map(t => <span class="px-2 py-0.5 rounded text-xs bg-cyan/10 text-cyan">{t}</span>)}
+
+    <!-- Specs (collapsible) -->
+    <section class="py-8 px-4 border-t border-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto">
+        <details class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-xl overflow-hidden">
+          <summary class="p-5 font-semibold text-sm cursor-pointer list-none">Full Specifications <span class="text-xs text-text-tertiary ml-2">▼</span></summary>
+          <div class="px-5 pb-5 grid sm:grid-cols-2 gap-3 text-sm">
+            {[
+              ['Frame Material', product.frameMaterial],
+              ['Frame Shape', product.frameShape],
+              ['Lens Options', product.lensOptions?.join(', ')],
+              ['Features', product.features?.join(', ')],
+              ['Weight', '~19g'],
+              ['Warranty', '1 Year'],
+            ].map(([k, v]) => (
+              <div class="flex justify-between py-2 border-b border-border dark:border-dark-border last:border-0">
+                <span class="text-text-secondary dark:text-dark-text2">{k}</span>
+                <span class="font-medium text-right">{v}</span>
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
-      <div class="mb-10">
-        <h3 class="text-sm font-semibold mb-4">Specifications</h3>
-        <div class="space-y-3 text-sm">
-          {[
-            ['Frame', product.frameMaterial],
-            ['Shape', product.frameShape],
-            ['Lens', product.lensOptions?.join(', ')],
-            ['Warranty', '1 Year'],
-          ].map(([k, v]) => (
-            <div class="flex justify-between py-2 border-b border-border last:border-0"><span class="text-text-secondary">{k}</span><span class="font-medium">{v}</span></div>
-          ))}
+    </section>
+
+    <!-- Bundle / related -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border bg-white dark:bg-dark-card">
+      <div class="max-w-[1200px] mx-auto">
+        <h2 class="text-lg md:text-xl font-bold mb-2">Complete Your Kit</h2>
+        <p class="text-xs text-text-secondary dark:text-dark-text2 mb-6">Pairs perfectly with your ride.</p>
+        <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4">
+          {related.map(p => <ProductCard product={p} compact />)}
         </div>
       </div>
-      <button class="btn-primary w-full text-center border-none cursor-pointer">Add to Cart — ${product.price.toFixed(2)}</button>
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  // Cart add (mock) — updates floating cart badge
+  document.getElementById('add-cart-btn')?.addEventListener('click', () => {
+    const count = Number(localStorage.getItem('nw-cart-count') || 0) + 1;
+    localStorage.setItem('nw-cart-count', String(count));
+    window.dispatchEvent(new Event('nw-cart-update'));
+    // Open drawer
+    document.getElementById('cart-drawer')?.classList.remove('translate-x-full');
+    document.getElementById('cart-overlay')?.classList.remove('hidden');
+    // Update header badge too
+    document.querySelectorAll('[id^="cart-count"]').forEach(b => {
+      b.textContent = String(count); b.classList.remove('hidden'); b.classList.add('flex');
+    });
+  });
+</script>

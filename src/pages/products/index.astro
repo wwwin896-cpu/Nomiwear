@@ -1,27 +1,70 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { client } from '../../lib/sanity';
+import { fetchProducts } from '../../lib/sanity';
 import type { Product } from '../../lib/mockData';
 
-const data = await client.fetch<Product[]>('*[_type == "product"]');
+const data = await fetchProducts();
 const traditional = data.filter(p => p.category === 'traditional');
+
+const { q = '', cat = '' } = Astro.url.searchParams;
+const query = q.toLowerCase().trim();
+
+// Multi-filter: search keyword + category
+let filtered = traditional;
+if (query) {
+  filtered = filtered.filter(p =>
+    p.name.toLowerCase().includes(query) ||
+    p.subcategory?.includes(query) ||
+    p.tags?.some(t => t.toLowerCase().includes(query)) ||
+    p.frameShape?.toLowerCase().includes(query)
+  );
+}
+if (cat) {
+  filtered = filtered.filter(p => p.subcategory === cat);
+}
+
+const filterCats = [
+  { label: 'All', value: '' },
+  { label: 'Cycling / Sports', value: 'sunglasses' },
+  { label: 'Blue Light', value: 'blue-light' },
+  { label: 'Optical', value: 'optical' },
+  { label: 'Gaming', value: 'gaming' },
+  { label: 'Driving', value: 'driving' },
+];
 ---
 
 <BaseLayout>
-  <div class="bg-white w-full overflow-x-hidden">
-    <section class="pt-24 pb-8 text-center px-4">
+  <div class="bg-bg-alt dark:bg-dark-bg w-full overflow-x-hidden">
+    <section class="pt-24 pb-6 text-center px-4">
       <h1 class="text-2xl md:text-3xl font-bold mb-2">Shop Glasses</h1>
-      <p class="text-sm text-text-secondary">Traditional eyeglasses designed for the digital generation.</p>
+      <p class="text-sm text-text-secondary dark:text-dark-text2">Prescription-ready sports, cycling, and blue light eyewear.</p>
     </section>
+
     <section class="pb-20 px-4">
       <div class="max-w-[1200px] mx-auto">
-        {traditional.length > 0 ? (
+        <!-- Category filters -->
+        <div class="flex gap-2 flex-wrap justify-center mb-8">
+          {filterCats.map(f => (
+            <a
+              href={f.value ? `/products?cat=${f.value}${query ? `&q=${encodeURIComponent(query)}` : ''}` : `/products${query ? `?q=${encodeURIComponent(query)}` : ''}`}
+              class={`px-4 py-1.5 rounded-full text-xs font-medium no-underline transition-colors ${
+                cat === f.value
+                  ? 'bg-cyan text-white'
+                  : 'bg-white dark:bg-dark-card border border-border dark:border-dark-border text-text-secondary dark:text-dark-text2 hover:border-cyan'
+              }`}
+            >{f.label}</a>
+          ))}
+        </div>
+
+        {query && <p class="text-center text-xs text-text-secondary dark:text-dark-text2 mb-6">Search results for "{query}" — {filtered.length} item(s)</p>}
+
+        {filtered.length > 0 ? (
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
-            {traditional.map(p => <ProductCard product={p} compact={false} />)}
+            {filtered.map(p => <ProductCard product={p} compact={false} />)}
           </div>
         ) : (
-          <p class="text-center text-text-secondary py-20">No products yet.</p>
+          <p class="text-center text-text-secondary dark:text-dark-text2 py-20">No products match. <a href="/products" class="text-cyan no-underline">Clear filters</a></p>
         )}
       </div>
     </section>
