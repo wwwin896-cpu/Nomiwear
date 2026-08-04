@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import SocialFollow from '../../components/SocialFollow.astro';
 import ShareButton from '../../components/ShareButton.astro';
+import Icon from '../../components/icons/Icon.astro';
 import { fetchProducts } from '../../lib/sanity';
 import type { Product } from '../../lib/mockData';
 
@@ -20,16 +21,16 @@ const bigNumbers = [
 ];
 
 const taglines = [
-  { icon: '🎙️', title: 'Hands-Free, Finally.', desc: 'Your AI assistant lives on your face. Ask, reply, translate — without touching your phone.' },
-  { icon: '🏃', title: 'Tuned for Movement.', desc: 'Sport-grade tracking and voice coaching with sweat-proof, anti-slip design.' },
-  { icon: '🌗', title: 'Clear. In Every Light.', desc: 'NomiX Adaptive optics adjust tint automatically — screen to sun in 25 seconds.' },
-  { icon: '🪶', title: 'All-Day. Every Day.', desc: '38 grams of aerospace titanium. You will forget you are wearing them.' },
+  { icon: 'mic', title: 'Hands-Free, Finally.', desc: 'Your AI assistant lives on your face. Ask, reply, translate — without touching your phone.' },
+  { icon: 'sport', title: 'Tuned for Movement.', desc: 'Sport-grade tracking and voice coaching with sweat-proof, anti-slip design.' },
+  { icon: 'lensflare', title: 'Clear. In Every Light.', desc: 'NomiX Adaptive optics adjust tint automatically — screen to sun in 25 seconds.' },
+  { icon: 'weight', title: 'All-Day. Every Day.', desc: '38 grams of aerospace titanium. You will forget you are wearing them.' },
 ];
 
 const scenes = [
-  { icon: '🚇', title: 'Commute', desc: 'Translation on the fly, directions in your ear, blue light filter for the ride.' },
-  { icon: '🚴', title: 'Ride', desc: 'Live cadence, heart rate, and route cues — right in your line of sight.' },
-  { icon: '💼', title: 'Work', desc: 'Notion-grade notes by voice, meeting summaries, and focus mode.' },
+  { icon: 'nav', title: 'Commute', desc: 'Translation on the fly, directions in your ear, blue light filter for the ride.' },
+  { icon: 'sport', title: 'Ride', desc: 'Live cadence, heart rate, and route cues — right in your line of sight.' },
+  { icon: 'prompt', title: 'Work', desc: 'Notes by voice, meeting summaries, and focus mode.' },
 ];
 
 const media = ['CNET', 'PCMag', "Tom's Guide", 'WIRED'];
@@ -70,7 +71,7 @@ const media = ['CNET', 'PCMag', "Tom's Guide", 'WIRED'];
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {taglines.map(t => (
             <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-xl p-6 text-center hover:border-cyan transition-colors">
-              <div class="text-3xl mb-4">{t.icon}</div>
+              <div class="mb-4 text-cyan"><Icon name={t.icon} size={28} /></div>
               <h3 class="text-base font-bold mb-2">{t.title}</h3>
               <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed">{t.desc}</p>
             </div>
@@ -87,7 +88,7 @@ const media = ['CNET', 'PCMag', "Tom's Guide", 'WIRED'];
         <div class="grid sm:grid-cols-3 gap-4">
           {scenes.map(s => (
             <div class="bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-xl p-8 text-center hover:border-cyan transition-colors">
-              <div class="text-4xl mb-4">{s.icon}</div>
+              <div class="mb-4 text-cyan"><Icon name={s.icon} size={34} /></div>
               <h3 class="text-lg font-bold mb-2">{s.title}</h3>
               <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed">{s.desc}</p>
             </div>

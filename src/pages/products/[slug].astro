@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import ShareButton from '../../components/ShareButton.astro';
+import Icon from '../../components/icons/Icon.astro';
 import { fetchProducts, fetchProduct } from '../../lib/sanity';
 import type { Product } from '../../lib/mockData';
 
@@ -13,25 +14,46 @@ export async function getStaticPaths() {
 const { slug } = Astro.params;
 const product = await fetchProduct(slug!);
 const all = await fetchProducts();
-const related = all.filter(p => p.slug !== slug).slice(0, 4);
+const related = all.filter(p => p.slug !== slug && p.category === 'traditional').slice(0, 4);
 
 if (!product) return Astro.redirect('/products');
 
-// Lens add-on options (modular upsell — NomiX naming)
-const lensOptions = [
-  { name: 'Standard Lenses', price: 0, desc: 'Crystal clear, included' },
-  { name: 'NomiX™ Polar', price: 30, desc: 'Cut glare — perfect for cycling' },
-  { name: 'NomiX™ Adaptive', price: 40, desc: 'Photochromic — auto darken outdoors' },
-  { name: 'NomiX™ BlueShield', price: 20, desc: 'Blue light + UV400 for screen life' },
-  { name: 'Prescription Lenses', price: 35, desc: 'Any Rx, any axis' },
+const basePrice = product.price;
+
+// Eyewear-specific size data (frame width / bridge / temple / weight)
+const sizes = [
+  { label: 'Frame Width', value: '142mm', hint: 'Overall frame width — compare with your current pair.' },
+  { label: 'Bridge', value: '18mm', hint: 'Distance between lenses — sits on your nose.' },
+  { label: 'Temple Length', value: '145mm', hint: 'Arm length — should wrap without pinching.' },
+  { label: 'Weight', value: '19g', hint: 'Featherlight — comfortable for all-day wear.' },
 ];
 
+// Lens configurator options (type / index / coating) with add-on prices
+const lensConfig = {
+  types: [
+    { name: 'Single Vision', price: 0, desc: 'Standard clarity for everyday wear' },
+    { name: 'Progressive', price: 60, desc: 'Distance + reading in one lens' },
+    { name: 'Blue Light', price: 20, desc: 'NomiX™ BlueShield — filter HEV rays' },
+    { name: 'Polarized', price: 30, desc: 'NomiX™ Polar — cut glare on road & water' },
+    { name: 'Photochromic', price: 40, desc: 'NomiX™ Adaptive — auto darken outdoors' },
+  ],
+  indexes: [
+    { name: '1.50 Standard', price: 0, desc: 'Up to ±4.00 Rx' },
+    { name: '1.60 Thin', price: 25, desc: 'Up to ±6.00 Rx, 20% thinner' },
+    { name: '1.67 Ultra-Thin', price: 50, desc: 'Up to ±8.00 Rx, 35% thinner' },
+  ],
+  coatings: [
+    { name: 'None', price: 0 },
+    { name: 'NomiX™ Guard (anti-fog + scratch + hydro)', price: 30 },
+  ],
+};
+
 const trustBadges = [
-  { icon: '🛡️', label: 'UV400 Certified' },
-  { icon: '✅', label: 'CE Certified' },
-  { icon: '↩️', label: '30-Day Returns' },
-  { icon: '🌍', label: 'Worldwide Shipping' },
-  { icon: '🔒', label: 'SSL Secure' },
+  { icon: 'shield', label: 'UV400 Certified' },
+  { icon: 'shield', label: 'CE Certified' },
+  { icon: 'lens', label: '30-Day Returns' },
+  { icon: 'sport', label: 'Worldwide Shipping' },
+  { icon: 'shield', label: 'SSL Secure' },
 ];
 ---
 
@@ -45,64 +67,146 @@ const trustBadges = [
 
     <section class="py-8 px-4">
       <div class="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-10 items-start">
-        <!-- Image -->
-        <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl aspect-square flex items-center justify-center overflow-hidden img-soft">
-          <img src={product.images?.[0]?.url || '/images/logo-icon.jpg'} alt={product.name} class="object-contain p-10 max-h-full w-full" loading="lazy" />
+        <!-- Image + lens color switcher -->
+        <div>
+          <div id="product-image-wrap" class="relative bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl aspect-square flex items-center justify-center overflow-hidden img-soft">
+            <img id="product-image" src={product.images?.[0]?.url || '/images/logo-icon.jpg'} alt={product.name} class="object-contain p-10 max-h-full w-full transition-all duration-300" loading="lazy" />
+            <!-- Lens reflection decoration (brand gradient) -->
+            <div class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" id="lens-reflect"></div>
+          </div>
+          <!-- Lens color variants -->
+          <p class="text-xs text-text-secondary dark:text-dark-text2 mt-3 mb-2">Lens Color:</p>
+          <div id="lens-color-row" class="flex gap-2 mb-4">
+            {['smoke', 'gold', 'blue'].map((c, i) => (
+              <button
+                class={`lens-color-btn flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-medium transition-colors ${i === 0 ? 'border-cyan text-cyan' : 'border-border dark:border-dark-border text-text-secondary dark:text-dark-text2'}`}
+                data-color={c}
+              >
+                <span class="w-4 h-4 rounded-full border border-border" style={{ background: c === 'smoke' ? 'linear-gradient(135deg,#555,#222)' : c === 'gold' ? 'linear-gradient(135deg,#d4af37,#8a6d1f)' : 'linear-gradient(135deg,#7dd3fc,#0369a1)' }} />
+                {c[0].toUpperCase() + c.slice(1)}
+              </button>
+            ))}
+          </div>
         </div>
 
         <!-- Info -->
         <div>
           <p class="text-[10px] text-cyan font-bold uppercase tracking-wide mb-1">{product.series} Series{product.oldName ? ` · formerly ${product.oldName}` : ''}</p>
           <h1 class="text-2xl md:text-3xl font-bold mb-2">{product.name}</h1>
-          <p class="text-xl font-bold text-red mb-4">${product.price.toFixed(2)}</p>
+          <p id="display-price" class="text-xl font-bold text-red mb-4">${basePrice.toFixed(2)}</p>
           <p class="text-sm text-text-secondary dark:text-dark-text2 leading-relaxed mb-4">{product.description}</p>
 
           <!-- NomiX tech badges -->
           <div class="flex flex-wrap gap-2 mb-6">
             {product.nomix?.map(t => (
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cyan/10 text-cyan text-xs font-semibold">
-                NomiX™ {t}
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan/10 text-cyan text-xs font-semibold">
+                <Icon name="lens" size={12} /> NomiX™ {t}
               </span>
             ))}
           </div>
 
-          <!-- Trust badges -->
+          <!-- Trust badges (brand icons) -->
           <div class="flex flex-wrap gap-2 mb-6">
             {trustBadges.map(b => (
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-dark-card border border-border dark:border-dark-border text-xs text-text-secondary dark:text-dark-text2">
-                <span>{b.icon}</span>{b.label}
+                <Icon name={b.icon} size={12} class="text-cyan" />{b.label}
               </span>
             ))}
           </div>
 
-          <!-- Lens selection (modular upsell) -->
+          <!-- Size parameters with tooltips -->
           <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl p-5 mb-6">
-            <h3 class="text-sm font-semibold mb-4">Select Your Lenses</h3>
-            <div class="space-y-2">
-              {lensOptions.map(l => (
-                <label class="flex items-center justify-between p-3 border border-border dark:border-dark-border rounded-lg cursor-pointer hover:border-cyan transition-colors">
-                  <span class="flex items-center gap-3">
-                    <input type="radio" name="lens" class="accent-cyan" checked={l.price === 0} />
-                    <span>
-                      <span class="block text-sm font-medium">{l.name}</span>
-                      <span class="block text-xs text-text-tertiary">{l.desc}</span>
-                    </span>
-                  </span>
-                  <span class="text-sm font-semibold text-text-primary dark:text-dark-text">{l.price === 0 ? 'Included' : `+$${l.price}`}</span>
-                </label>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-semibold">Fit & Size</h3>
+              <a href="/size-guide" class="text-xs text-cyan font-medium no-underline hover:opacity-80">Size Guide &rarr;</a>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              {sizes.map(s => (
+                <div class="flex items-center gap-2">
+                  <Icon name="ruler" size={14} class="text-cyan flex-shrink-0" />
+                  <div class="min-w-0">
+                    <p class="text-[10px] text-text-tertiary uppercase tracking-wide">{s.label}</p>
+                    <p class="text-sm font-semibold">{s.value}</p>
+                  </div>
+                  <button class="size-tip ml-auto text-text-tertiary hover:text-cyan w-4 h-4 rounded-full border border-border text-[10px] leading-none flex items-center justify-center bg-transparent cursor-pointer flex-shrink-0" data-tip={s.hint} aria-label="Size help">?</button>
+                </div>
               ))}
+            </div>
+            <p id="size-tip-text" class="hidden mt-3 text-xs text-text-secondary dark:text-dark-text2 bg-bg-alt dark:bg-dark-elevated rounded-lg p-2.5 leading-relaxed"></p>
+          </div>
+
+          <!-- Lens configurator (type + index + coating) -->
+          <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl p-5 mb-6">
+            <h3 class="text-sm font-semibold mb-4">Build Your Lenses</h3>
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs text-text-tertiary uppercase tracking-wide mb-2">Lens Type</p>
+                <div class="space-y-2">
+                  {lensConfig.types.map((l, i) => (
+                    <label class="flex items-center justify-between p-3 border border-border dark:border-dark-border rounded-lg cursor-pointer hover:border-cyan transition-colors">
+                      <span class="flex items-center gap-3">
+                        <input type="radio" name="cfg-type" class="accent-cyan" data-price={l.price} checked={i === 0} />
+                        <span><span class="block text-sm font-medium">{l.name}</span><span class="block text-xs text-text-tertiary">{l.desc}</span></span>
+                      </span>
+                      <span class="text-sm font-semibold">{l.price === 0 ? 'Included' : `+$${l.price}`}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p class="text-xs text-text-tertiary uppercase tracking-wide mb-2">Refractive Index</p>
+                <div class="space-y-2">
+                  {lensConfig.indexes.map((l, i) => (
+                    <label class="flex items-center justify-between p-3 border border-border dark:border-dark-border rounded-lg cursor-pointer hover:border-cyan transition-colors">
+                      <span class="flex items-center gap-3">
+                        <input type="radio" name="cfg-index" class="accent-cyan" data-price={l.price} checked={i === 0} />
+                        <span class="text-sm">{l.name}</span>
+                      </span>
+                      <span class="text-sm font-semibold">{l.price === 0 ? 'Included' : `+$${l.price}`}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p class="text-xs text-text-tertiary uppercase tracking-wide mb-2">Coating</p>
+                <div class="space-y-2">
+                  {lensConfig.coatings.map((l, i) => (
+                    <label class="flex items-center justify-between p-3 border border-border dark:border-dark-border rounded-lg cursor-pointer hover:border-cyan transition-colors">
+                      <span class="flex items-center gap-3">
+                        <input type="radio" name="cfg-coat" class="accent-cyan" data-price={l.price} checked={i === 0} />
+                        <span class="text-sm">{l.name}</span>
+                      </span>
+                      <span class="text-sm font-semibold">{l.price === 0 ? 'Included' : `+$${l.price}`}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-border dark:border-dark-border">
+                <span class="text-sm font-semibold">Total</span>
+                <span id="cfg-total" class="text-lg font-bold text-red">${basePrice.toFixed(2)}</span>
+              </div>
             </div>
           </div>
 
-          <!-- Prescription upload guide -->
+          <!-- Prescription upload (localStorage) -->
           <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl p-5 mb-6">
             <h3 class="text-sm font-semibold mb-2">Have a Prescription?</h3>
-            <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed mb-3">Upload your prescription during checkout, or manually enter S/C/AX values. New to this? Use our <a href="/tools/pd" class="text-cyan font-medium no-underline">PD tool</a> — it takes 30 seconds.</p>
-            <button class="text-xs px-4 py-2 rounded-full border border-cyan text-cyan hover:bg-cyan hover:text-white transition-colors border-none bg-transparent cursor-pointer font-medium">Upload Prescription</button>
+            <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed mb-3">Upload a photo of your Rx, or enter values manually. Stored on this device — no upload to server yet. New to this? Use our <a href="/tools/pd" class="text-cyan font-medium no-underline">PD tool</a>.</p>
+            <input id="rx-file" type="file" accept="image/*" class="text-xs mb-3 block w-full" />
+            <div class="grid grid-cols-4 gap-2 mb-3">
+              <input id="rx-sph" type="number" step="0.25" placeholder="SPH" class="w-full px-2 py-2 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded text-xs outline-none focus:border-cyan" />
+              <input id="rx-cyl" type="number" step="0.25" placeholder="CYL" class="w-full px-2 py-2 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded text-xs outline-none focus:border-cyan" />
+              <input id="rx-axis" type="number" placeholder="AXIS" class="w-full px-2 py-2 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded text-xs outline-none focus:border-cyan" />
+              <input id="rx-pd" type="number" placeholder="PD" class="w-full px-2 py-2 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded text-xs outline-none focus:border-cyan" />
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="rx-save" class="text-xs px-4 py-2 rounded-full gradient-brand text-white font-medium border-none cursor-pointer">Save Prescription</button>
+              <span id="rx-saved" class="text-xs text-green hidden">✓ Saved to this device</span>
+            </div>
           </div>
 
-          <!-- CTA -->
-          <button id="add-cart-btn" class="btn-primary w-full text-center border-none cursor-pointer mb-4">Add to Cart — ${product.price.toFixed(2)}</button>
+          <!-- CTA (live total) -->
+          <button id="add-cart-btn" class="btn-primary w-full text-center border-none cursor-pointer mb-4">Add to Cart — <span id="cta-total">${basePrice.toFixed(2)}</span></button>
           <div class="text-center text-xs text-text-secondary dark:text-dark-text2 mb-4">Free shipping over $50 · 30-day free returns</div>
 
           <!-- Social share -->
@@ -149,15 +253,84 @@ const trustBadges = [
 </BaseLayout>
 
 <script>
-  // Cart add (mock) — updates floating cart badge
+  const base = {basePrice};
+  const fmt = (n) => `$${n.toFixed(2)}`;
+
+  // 1. Live lens configurator total
+  const radios = document.querySelectorAll('input[name="cfg-type"], input[name="cfg-index"], input[name="cfg-coat"]');
+  function calcTotal() {
+    let extra = 0;
+    radios.forEach(r => { if (r.checked) extra += Number(r.dataset.price || 0); });
+    const total = base + extra;
+    document.getElementById('cfg-total').textContent = fmt(total);
+    document.getElementById('cta-total').textContent = fmt(total);
+    document.getElementById('display-price').textContent = fmt(total);
+  }
+  radios.forEach(r => r.addEventListener('change', calcTotal));
+
+  // 2. Lens color switcher (CSS filter simulation)
+  const img = document.getElementById('product-image');
+  const reflect = document.getElementById('lens-reflect');
+  const colorMap = {
+    smoke: { filter: 'sepia(0.2) saturate(0.6) brightness(0.9)', glow: 'linear-gradient(135deg, rgba(85,85,85,0.12), rgba(34,34,34,0.12))' },
+    gold: { filter: 'sepia(0.6) saturate(1.6) hue-rotate(5deg)', glow: 'linear-gradient(135deg, rgba(212,175,55,0.18), rgba(138,109,31,0.10))' },
+    blue: { filter: 'sepia(0.3) saturate(1.8) hue-rotate(180deg)', glow: 'linear-gradient(135deg, rgba(125,211,252,0.18), rgba(3,105,161,0.10))' },
+  };
+  document.querySelectorAll('.lens-color-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.lens-color-btn').forEach(b => { b.classList.remove('border-cyan', 'text-cyan'); b.classList.add('border-border'); });
+      btn.classList.add('border-cyan', 'text-cyan'); btn.classList.remove('border-border');
+      const c = colorMap[btn.dataset.color];
+      if (img) img.style.filter = c.filter;
+      if (reflect) { reflect.style.background = c.glow; reflect.style.opacity = '1'; }
+    });
+  });
+
+  // 3. Size tooltip
+  const tipText = document.getElementById('size-tip-text');
+  document.querySelectorAll('.size-tip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tipText.textContent = btn.dataset.tip;
+      tipText.classList.toggle('hidden');
+    });
+  });
+
+  // 4. Prescription save (localStorage)
+  const rxSave = document.getElementById('rx-save');
+  const rxSaved = document.getElementById('rx-saved');
+  rxSave?.addEventListener('click', () => {
+    const data = {
+      sph: document.getElementById('rx-sph')?.value || '',
+      cyl: document.getElementById('rx-cyl')?.value || '',
+      axis: document.getElementById('rx-axis')?.value || '',
+      pd: document.getElementById('rx-pd')?.value || '',
+    };
+    const file = document.getElementById('rx-file')?.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        data.image = reader.result; // base64 preview
+        localStorage.setItem('nw-rx', JSON.stringify(data));
+        rxSaved?.classList.remove('hidden');
+        setTimeout(() => rxSaved?.classList.add('hidden'), 3000);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      localStorage.setItem('nw-rx', JSON.stringify(data));
+      rxSaved?.classList.remove('hidden');
+      setTimeout(() => rxSaved?.classList.add('hidden'), 3000);
+    }
+  });
+
+  // 5. Cart add (mock) — uses live total
   document.getElementById('add-cart-btn')?.addEventListener('click', () => {
+    const total = document.getElementById('cta-total').textContent;
     const count = Number(localStorage.getItem('nw-cart-count') || 0) + 1;
     localStorage.setItem('nw-cart-count', String(count));
+    localStorage.setItem('nw-cart-last', total);
     window.dispatchEvent(new Event('nw-cart-update'));
-    // Open drawer
     document.getElementById('cart-drawer')?.classList.remove('translate-x-full');
     document.getElementById('cart-overlay')?.classList.remove('hidden');
-    // Update header badge too
     document.querySelectorAll('[id^="cart-count"]').forEach(b => {
       b.textContent = String(count); b.classList.remove('hidden'); b.classList.add('flex');
     });
