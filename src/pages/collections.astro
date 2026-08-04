@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { client } from '../lib/sanity';
+import { fetchProducts } from '../lib/sanity';
 import type { Product } from '../lib/mockData';
 
-const data: Product[] = await client.fetch<Product[]>('*[_type == "product"]');
+const data: Product[] = await fetchProducts();
 
 const collections = [
   { name: 'Digital Nomad', tag: 'digital-nomad', desc: 'Ultra-lightweight blue light protection for remote workers.' },

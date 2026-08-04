@@ -1,19 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShareButton from '../../components/ShareButton.astro';
-import { client } from '../../lib/sanity';
+import { fetchPosts } from '../../lib/sanity';
 import type { BlogPost } from '../../lib/mockData';
 
 export async function getStaticPaths() {
-  const posts: BlogPost[] = await client.fetch<BlogPost[]>('*[_type == "post"]');
+  const posts: BlogPost[] = await fetchPosts();
   return posts.map(p => ({ params: { slug: p.slug } }));
 }
 
 const { slug } = Astro.params;
-const post: BlogPost | null = await client.fetch<BlogPost | null>(
-  '*[_type == "post" && slug.current == $slug][0]',
-  { slug }
-);
+const posts: BlogPost[] = await fetchPosts();
+const post = posts.find(p => p.slug === slug) || null;
 
 if (!post) {
   return new Response(null, { status: 302, headers: { Location: '/blog' } });

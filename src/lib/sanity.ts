@@ -74,28 +74,42 @@ export const client = {
 
 // ── Product queries (for programmatic use) ──
 
+const PRODUCT_PROJECTION = `{
+  _id, "name": title, "slug": slug.current, price, compareAtPrice,
+  category, subcategory, series, nomix,
+  "images": images[]{ _type, "url": coalesce(asset->url, url), "alt": alt },
+  description, features, tags, lensOptions, frameMaterial, frameShape, collections
+}`;
+
 export async function fetchProducts(): Promise<Product[]> {
-  return client.fetch<Product[]>('*[_type == "product"]');
+  return client.fetch<Product[]>(`*[_type == "product"] | order(_createdAt desc) ${PRODUCT_PROJECTION}`);
 }
 
 export async function fetchProduct(slug: string): Promise<Product | null> {
-  return client.fetch<Product | null>('*[_type == "product" && slug.current == $slug][0]', { slug });
+  return client.fetch<Product | null>(`*[_type == "product" && slug.current == $slug][0] ${PRODUCT_PROJECTION}`, { slug });
 }
 
 // ── Blog queries ──
 
+const POST_PROJECTION = `{
+  _id, title, "slug": slug.current, excerpt, body,
+  category, author, publishedAt,
+  "coverImage": coverImage{ _type, "url": coalesce(asset->url, url) },
+  tags
+}`;
+
 export async function fetchPosts(): Promise<BlogPost[]> {
-  return client.fetch<BlogPost[]>('*[_type == "post"] | order(publishedAt desc)');
+  return client.fetch<BlogPost[]>(`*[_type == "post"] | order(publishedAt desc) ${POST_PROJECTION}`);
 }
 
 export async function fetchPost(slug: string): Promise<BlogPost | null> {
-  return client.fetch<BlogPost | null>('*[_type == "post" && slug.current == $slug][0]', { slug });
+  return client.fetch<BlogPost | null>(`*[_type == "post" && slug.current == $slug][0] ${POST_PROJECTION}`, { slug });
 }
 
 // ── Page queries ──
 
 export async function fetchPage(slug: string): Promise<{ title: string; body: any[] } | null> {
-  return client.fetch<{ title: string; body: any[] } | null>(`*[_type == "page" && slug.current == $slug][0]`, { slug });
+  return client.fetch<{ title: string; body: any[] } | null>(`*[_type == "page" && slug.current == $slug][0] { title, body }`, { slug });
 }
 
 // ── Sanity image URL builder ──

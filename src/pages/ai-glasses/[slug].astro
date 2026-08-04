@@ -1,15 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { client } from '../../lib/sanity';
+import { fetchProducts } from '../../lib/sanity';
 import type { Product } from '../../lib/mockData';
 
 export async function getStaticPaths() {
-  const data = await client.fetch<Product[]>('*[_type == "product"]');
+  const data = await fetchProducts();
   return data.filter(p => p.category === 'ai').map(p => ({ params: { slug: p.slug } }));
 }
 
 const { slug } = Astro.params;
-const data = await client.fetch<Product[]>('*[_type == "product"]');
+const data = await fetchProducts();
 const product = data.find(p => p.slug === slug);
 
 if (!product) return Astro.redirect('/ai-glasses');
