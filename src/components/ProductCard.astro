@@ -7,11 +7,13 @@ interface Props { product: Product; compact?: boolean; }
 const { product, compact = true } = Astro.props;
 const imgSrc = product.images?.[0]?.url || '/images/logo-icon.jpg';
 const seriesLabel = product.series?.charAt(0) + product.series?.slice(1).toLowerCase();
+// Route AI products to /ai-glasses/{slug}, traditional to /products/{slug}
+const detailHref = product.category === 'ai' ? `/ai-glasses/${product.slug}` : `/products/${product.slug}`;
 ---
 
 {compact ? (
   <!-- Firmoo-style mini card -->
-  <a href={`/products/${product.slug}`} class="block group min-w-[180px] max-w-[210px] flex-shrink-0 no-underline">
+  <a href={detailHref} class="block group min-w-[180px] max-w-[210px] flex-shrink-0 no-underline">
     <div class="bg-bg-card aspect-square flex items-center justify-center mb-2 overflow-hidden">
       <img src={imgSrc} alt={product.name} class="object-contain p-4 w-full h-full transition-transform duration-500 group-hover:scale-105" loading="lazy" />
     </div>
@@ -22,7 +24,7 @@ const seriesLabel = product.series?.charAt(0) + product.series?.slice(1).toLower
   </a>
 ) : (
   <!-- Fullsize grid card -->
-  <a href={`/products/${product.slug}`} class="block group no-underline">
+  <a href={detailHref} class="block group no-underline">
     <div class="bg-bg-card aspect-square flex items-center justify-center mb-2 overflow-hidden">
       <img src={imgSrc} alt={product.name} class="object-contain p-6 w-full h-full transition-transform duration-500 group-hover:scale-105" loading="lazy" />
     </div>
