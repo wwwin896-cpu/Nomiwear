@@ -12,10 +12,10 @@ const aiGlasses = products.filter(p => p.category === 'ai');
 
 // Series organization (4 sports series + AI)
 const seriesList = [
-  { id: 'NOMIVELO', name: 'Velo Series', sport: 'Cycling', desc: 'Aero frames, polarized optics, ventilation anti-fog.', icon: '🚴', cat: 'driving' },
-  { id: 'NOMIRUN', name: 'Run Series', sport: 'Running & Tri', desc: '17-19g featherlight, anti-slip grip, high contrast.', icon: '🏃', cat: 'driving' },
-  { id: 'NOMIGLACIER', name: 'Glacier Series', sport: 'All-Weather', desc: 'NomiX Adaptive photochromic — never swap lenses again.', icon: '🏔️', cat: 'sunglasses' },
-  { id: 'NOMIDIGITAL', name: 'Digital Series', sport: 'Screen Life', desc: 'Blue light + gaming + lifestyle. Built for your digital world.', icon: '💻', cat: 'blue-light' },
+  { id: 'NOMIVELO', name: 'Velo Series', sport: 'Cycling', desc: 'Aero frames, polarized optics, ventilation anti-fog.', icon: '🚴', cat: 'driving', img: '/images/scenes/series-velo.jpg' },
+  { id: 'NOMIRUN', name: 'Run Series', sport: 'Running & Tri', desc: '17-19g featherlight, anti-slip grip, high contrast.', icon: '🏃', cat: 'driving', img: '/images/scenes/series-run.jpg' },
+  { id: 'NOMIGLACIER', name: 'Glacier Series', sport: 'All-Weather', desc: 'NomiX Adaptive photochromic — never swap lenses again.', icon: '🏔️', cat: 'sunglasses', img: '/images/scenes/series-glacier.jpg' },
+  { id: 'NOMIDIGITAL', name: 'Digital Series', sport: 'Screen Life', desc: 'Blue light + gaming + lifestyle. Built for your digital world.', icon: '💻', cat: 'blue-light', img: '/images/scenes/series-digital.jpg' },
 ];
 
 const categories = [
@@ -59,7 +59,8 @@ const faqs = [
       </div>
       <!-- Hero image area -->
       <div class="max-w-4xl mx-auto mt-10 aspect-[16/8] bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl overflow-hidden flex items-center justify-center">
-        <div class="text-center py-10">
+        <img src="/images/scenes/hero-cycling.jpg" alt="Cycling with Nomiwear glasses" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');" />
+        <div class="hidden text-center py-10">
           <div class="text-6xl mb-3">🏔️</div>
           <p class="text-xs text-text-tertiary">Ride-ready eyewear — photo coming soon</p>
         </div>
@@ -104,12 +105,17 @@ const faqs = [
           {seriesList.map(s => {
             const seriesProducts = traditional.filter(p => p.series === s.id);
             return (
-              <a href={`/products?series=${s.id}`} class="bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-xl p-5 hover:border-cyan transition-colors no-underline">
-                <div class="text-3xl mb-3">{s.icon}</div>
-                <p class="text-[10px] text-cyan font-bold uppercase tracking-wide mb-1">{s.sport}</p>
-                <p class="text-base font-bold text-text-primary dark:text-dark-text mb-2">{s.name}</p>
-                <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed mb-3">{s.desc}</p>
-                <p class="text-xs text-cyan font-medium">{seriesProducts.length} styles — Shop Now &gt;</p>
+              <a href={`/products?series=${s.id}`} class="group relative bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-xl overflow-hidden hover:border-cyan transition-colors no-underline">
+                <div class="relative h-32 overflow-hidden bg-white dark:bg-dark-card">
+                  <img src={s.img} alt={s.name} class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');" />
+                  <div class="hidden absolute inset-0 items-center justify-center text-3xl">🏔️</div>
+                </div>
+                <div class="p-5">
+                  <p class="text-[10px] text-cyan font-bold uppercase tracking-wide mb-1">{s.sport}</p>
+                  <p class="text-base font-bold text-text-primary dark:text-dark-text mb-2">{s.name}</p>
+                  <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed mb-3">{s.desc}</p>
+                  <p class="text-xs text-cyan font-medium">{seriesProducts.length} styles — Shop Now &gt;</p>
+                </div>
               </a>
             );
           })}
