@@ -273,6 +273,38 @@ const faqs = [
       </div>
     </section>
 
+    <!-- ═══ 11.5 #NOMIWEARONTHEROAD CAMPAIGN ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-xl md:text-2xl font-bold mb-2">#NomiwearOnTheRoad</h2>
+          <p class="text-sm text-text-secondary dark:text-dark-text2 max-w-lg mx-auto">Tag us in your journey — best photos win monthly NomiX credits.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {[
+            { src: '/images/campaign/otr-road.jpg', alt: 'Riding the open road' },
+            { src: '/images/campaign/otr-mountain.jpg', alt: 'Summit views' },
+            { src: '/images/campaign/otr-city.jpg', alt: 'Urban explorer' },
+            { src: '/images/campaign/otr-coast.jpg', alt: 'Coastal escape' },
+            { src: '/images/campaign/otr-camping.jpg', alt: 'Campfire nights' },
+            { src: '/images/campaign/otr-sunset.jpg', alt: 'Golden hour rides' },
+          ].map(img => (
+            <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" class="group relative aspect-square overflow-hidden bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-xl no-underline">
+              <img src={img.src} alt={img.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');" />
+              <div class="hidden absolute inset-0 items-center justify-center text-2xl opacity-30">🚴</div>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                <svg class="text-white opacity-0 group-hover:opacity-100 transition-opacity" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="flex justify-center gap-4 mt-8 flex-wrap">
+          <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" class="btn-primary no-underline">Follow @nomiwear</a>
+          <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" class="px-8 py-3 rounded-full border border-border hover:border-cyan text-text-primary dark:text-dark-text transition-colors text-sm font-medium no-underline">Share your story &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══ 12. NEWSLETTER ═══ -->
     <section class="py-12 px-4 border-t border-border dark:border-dark-border">
       <div class="max-w-md mx-auto text-center">

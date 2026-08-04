@@ -1,4 +1,6 @@
 ---
+import SocialFollow from './SocialFollow.astro';
+
 const cols = [
   { title: 'Shop', links: [
     { label: 'Shop Glasses', href: '/products' },
@@ -27,11 +29,8 @@ const cols = [
           <p class="font-semibold text-lg text-text-primary">Nomiwear</p>
         </div>
         <p class="text-xs text-text-secondary leading-relaxed max-w-[180px]">Tech eyewear for the digital generation. Traditional glasses and AI-powered smart glasses.</p>
-        <div class="flex gap-2 mt-4">
-          <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" class="w-8 h-8 rounded-full border border-border flex items-center justify-center text-xs text-text-secondary hover:border-cyan hover:text-cyan transition-colors no-underline" aria-label="Instagram">IG</a>
-          <a href="https://tiktok.com/@nomiwear" target="_blank" rel="noopener" class="w-8 h-8 rounded-full border border-border flex items-center justify-center text-xs text-text-secondary hover:border-cyan hover:text-cyan transition-colors no-underline" aria-label="TikTok">TT</a>
-          <a href="https://youtube.com/@nomiwear" target="_blank" rel="noopener" class="w-8 h-8 rounded-full border border-border flex items-center justify-center text-xs text-text-secondary hover:border-cyan hover:text-cyan transition-colors no-underline" aria-label="YouTube">YT</a>
-          <a href="https://x.com/nomiwear" target="_blank" rel="noopener" class="w-8 h-8 rounded-full border border-border flex items-center justify-center text-xs text-text-secondary hover:border-cyan hover:text-cyan transition-colors no-underline" aria-label="X">X</a>
+        <div class="mt-5">
+          <SocialFollow size="sm" />
         </div>
       </div>
       {cols.map((c) => (
