@@ -6,6 +6,7 @@ interface Props { product: Product; compact?: boolean; }
 
 const { product, compact = true } = Astro.props;
 const imgSrc = product.images?.[0]?.url || '/images/logo-icon.jpg';
+const seriesLabel = product.series?.charAt(0) + product.series?.slice(1).toLowerCase();
 ---
 
 {compact ? (
@@ -16,6 +17,7 @@ const imgSrc = product.images?.[0]?.url || '/images/logo-icon.jpg';
     </div>
     <p class="text-sm font-bold text-red">${product.price.toFixed(2)}</p>
     <p class="text-xs text-text-secondary">Style: {product.name}</p>
+    <p class="text-[10px] text-text-tertiary uppercase tracking-wide">{product.series} {product.oldName ? `· (${product.oldName})` : ''}</p>
     <p class="text-xs font-medium text-cyan mt-0.5">Shop Now &gt;</p>
   </a>
 ) : (
@@ -24,6 +26,7 @@ const imgSrc = product.images?.[0]?.url || '/images/logo-icon.jpg';
     <div class="bg-bg-card aspect-square flex items-center justify-center mb-2 overflow-hidden">
       <img src={imgSrc} alt={product.name} class="object-contain p-6 w-full h-full transition-transform duration-500 group-hover:scale-105" loading="lazy" />
     </div>
+    <p class="text-[10px] text-cyan font-bold uppercase tracking-wide mb-0.5">{product.series} Series</p>
     <p class="text-sm font-bold text-red">${product.price.toFixed(2)}</p>
     <p class="text-xs text-text-secondary">Style: {product.name}</p>
     <p class="text-xs font-medium text-cyan mt-0.5">Shop Now &gt;</p>

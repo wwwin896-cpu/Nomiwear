@@ -7,22 +7,23 @@ import type { Product } from '../../lib/mockData';
 const data = await fetchProducts();
 const traditional = data.filter(p => p.category === 'traditional');
 
-const { q = '', cat = '' } = Astro.url.searchParams;
+const { q = '', cat = '', series = '' } = Astro.url.searchParams;
 const query = q.toLowerCase().trim();
 
-// Multi-filter: search keyword + category
+// Multi-filter: search keyword + category + series
 let filtered = traditional;
 if (query) {
   filtered = filtered.filter(p =>
     p.name.toLowerCase().includes(query) ||
+    p.oldName?.toLowerCase().includes(query) ||
     p.subcategory?.includes(query) ||
+    p.series?.toLowerCase().includes(query) ||
     p.tags?.some(t => t.toLowerCase().includes(query)) ||
     p.frameShape?.toLowerCase().includes(query)
   );
 }
-if (cat) {
-  filtered = filtered.filter(p => p.subcategory === cat);
-}
+if (cat) filtered = filtered.filter(p => p.subcategory === cat);
+if (series) filtered = filtered.filter(p => p.series === series);
 
 const filterCats = [
   { label: 'All', value: '' },
@@ -31,6 +32,14 @@ const filterCats = [
   { label: 'Optical', value: 'optical' },
   { label: 'Gaming', value: 'gaming' },
   { label: 'Driving', value: 'driving' },
+];
+
+const filterSeries = [
+  { label: 'All Series', value: '' },
+  { label: 'Velo (Cycling)', value: 'NOMIVELO' },
+  { label: 'Run (Running)', value: 'NOMIRUN' },
+  { label: 'Glacier (All-Weather)', value: 'NOMIGLACIER' },
+  { label: 'Digital (Screen)', value: 'NOMIDIGITAL' },
 ];
 ---
 
@@ -43,11 +52,29 @@ const filterCats = [
 
     <section class="pb-20 px-4">
       <div class="max-w-[1200px] mx-auto">
+        <!-- Series filters -->
+        <div class="flex gap-2 flex-wrap justify-center mb-4">
+          {filterSeries.map(f => {
+            const url = f.value
+              ? `/products?series=${f.value}${cat ? `&cat=${cat}` : ''}${query ? `&q=${encodeURIComponent(query)}` : ''}`
+              : `/products${cat ? `?cat=${cat}` : ''}${query ? `${cat ? '&' : '?'}q=${encodeURIComponent(query)}` : ''}`;
+            return (
+              <a
+                href={url}
+                class={`px-4 py-2 rounded-full text-sm font-semibold no-underline transition-colors ${
+                  series === f.value
+                    ? 'gradient-brand text-white'
+                    : 'bg-white dark:bg-dark-card border border-border dark:border-dark-border text-text-primary dark:text-dark-text hover:border-cyan'
+                }`}
+              >{f.label}</a>
+            );
+          })}
+        </div>
         <!-- Category filters -->
         <div class="flex gap-2 flex-wrap justify-center mb-8">
           {filterCats.map(f => (
             <a
-              href={f.value ? `/products?cat=${f.value}${query ? `&q=${encodeURIComponent(query)}` : ''}` : `/products${query ? `?q=${encodeURIComponent(query)}` : ''}`}
+              href={f.value ? `/products?cat=${f.value}${series ? `&series=${series}` : ''}${query ? `&q=${encodeURIComponent(query)}` : ''}` : `/products${series ? `?series=${series}` : ''}${query ? `${series ? '&' : '?'}q=${encodeURIComponent(query)}` : ''}`}
               class={`px-4 py-1.5 rounded-full text-xs font-medium no-underline transition-colors ${
                 cat === f.value
                   ? 'bg-cyan text-white'

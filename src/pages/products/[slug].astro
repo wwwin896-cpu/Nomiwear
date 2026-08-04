@@ -17,12 +17,12 @@ const related = all.filter(p => p.slug !== slug).slice(0, 4);
 
 if (!product) return Astro.redirect('/products');
 
-// Lens add-on options (modular upsell)
+// Lens add-on options (modular upsell — NomiX naming)
 const lensOptions = [
   { name: 'Standard Lenses', price: 0, desc: 'Crystal clear, included' },
-  { name: 'Polarized', price: 30, desc: 'Cut glare — perfect for cycling' },
-  { name: 'Transition (Photochromic)', price: 40, desc: 'Auto darken outdoors' },
-  { name: 'Blue Light Blocking', price: 20, desc: 'Reduce digital eye strain' },
+  { name: 'NomiX™ Polar', price: 30, desc: 'Cut glare — perfect for cycling' },
+  { name: 'NomiX™ Adaptive', price: 40, desc: 'Photochromic — auto darken outdoors' },
+  { name: 'NomiX™ BlueShield', price: 20, desc: 'Blue light + UV400 for screen life' },
   { name: 'Prescription Lenses', price: 35, desc: 'Any Rx, any axis' },
 ];
 
@@ -52,9 +52,19 @@ const trustBadges = [
 
         <!-- Info -->
         <div>
+          <p class="text-[10px] text-cyan font-bold uppercase tracking-wide mb-1">{product.series} Series{product.oldName ? ` · formerly ${product.oldName}` : ''}</p>
           <h1 class="text-2xl md:text-3xl font-bold mb-2">{product.name}</h1>
           <p class="text-xl font-bold text-red mb-4">${product.price.toFixed(2)}</p>
-          <p class="text-sm text-text-secondary dark:text-dark-text2 leading-relaxed mb-6">{product.description}</p>
+          <p class="text-sm text-text-secondary dark:text-dark-text2 leading-relaxed mb-4">{product.description}</p>
+
+          <!-- NomiX tech badges -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            {product.nomix?.map(t => (
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cyan/10 text-cyan text-xs font-semibold">
+                NomiX™ {t}
+              </span>
+            ))}
+          </div>
 
           <!-- Trust badges -->
           <div class="flex flex-wrap gap-2 mb-6">

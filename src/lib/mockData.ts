@@ -1,7 +1,13 @@
+export type Series = 'NOMIVELO' | 'NOMIRUN' | 'NOMIGLACIER' | 'NOMIDIGITAL' | 'AI';
+
+export type NomixTech = 'Adaptive' | 'Contrast' | 'Polar' | 'BlueShield' | 'Guard';
+
 export interface Product {
-  _id: string; name: string; slug: string; price: number; compareAtPrice?: number;
+  _id: string; name: string; oldName?: string; slug: string; price: number; compareAtPrice?: number;
   category: 'traditional' | 'ai';
   subcategory: 'optical' | 'sunglasses' | 'blue-light' | 'gaming' | 'driving' | 'ai';
+  series: Series;
+  nomix: NomixTech[];
   images: { url: string; alt: string }[];
   description: string;
   features: string[];
@@ -13,86 +19,161 @@ export interface Product {
 }
 
 export const mockProducts: Product[] = [
+  // ═══ NOMIRUN — 跑步/铁三系列 ═══
   {
-    _id: '1', name: 'Nomi One Pro', slug: 'nomi-one-pro', price: 79, compareAtPrice: 99,
-    category: 'traditional', subcategory: 'blue-light',
-    images: [{ url: '/images/product-nomi-one-pro.jpg', alt: 'Nomi One Pro' }],
-    description: 'Our flagship smart eyewear. AI-enhanced vision, all-day blue light protection, and aerospace-grade titanium frame.',
-    features: ['Blue Light Filter', 'UV400', 'Photochromic', 'Titanium'],
-    tags: ['blue-light', 'premium', 'photochromic'],
-    lensOptions: ['Standard', 'Blue Light', 'Transition'], frameMaterial: 'Titanium', frameShape: 'Rectangle',
-    collections: ['digital-nomad'],
+    _id: '1', name: 'Run Pro', oldName: 'One Pro', slug: 'nomi-one-pro', price: 79, compareAtPrice: 99,
+    category: 'traditional', subcategory: 'driving', series: 'NOMIRUN', nomix: ['Contrast', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Run Pro' }],
+    description: 'Competitive running glasses with TR90 ultra-light frame, high-contrast NomiX Contrast lenses, and Rx option. Built for the road.',
+    features: ['High Contrast', 'Rx Optional', 'Anti-Slip Nose Pads', '19g'],
+    tags: ['running', 'contrast', 'tr90'],
+    lensOptions: ['NomiX Contrast Road', 'NomiX Polar'], frameMaterial: 'TR90', frameShape: 'Wrap',
+    collections: ['nomirun'],
   },
   {
-    _id: '2', name: 'Nomi Air', slug: 'nomi-air', price: 49,
-    category: 'traditional', subcategory: 'optical',
-    images: [{ url: '/images/product-nomi-air.jpg', alt: 'Nomi Air' }],
-    description: 'Featherlight daily optical frames. TR90 material at just 19g — you will forget you are wearing them.',
-    features: ['19g Weight', 'TR90 Frame', 'Blue Light'],
-    tags: ['tr90', 'lightweight', 'optical'],
-    lensOptions: ['Standard', 'Blue Light'], frameMaterial: 'TR90', frameShape: 'Round',
-    collections: ['digital-nomad'],
+    _id: '2', name: 'Run Lite', oldName: 'Air', slug: 'nomi-air', price: 49,
+    category: 'traditional', subcategory: 'optical', series: 'NOMIRUN', nomix: ['Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Run Lite' }],
+    description: 'Featherlight 19g frame with anti-slip nose pads that grip harder when you sweat. Daily running and everyday wear.',
+    features: ['19g Ultra Light', 'Anti-Slip Nose', 'UV400', 'TR90 Frame'],
+    tags: ['running', 'lightweight', 'tr90'],
+    lensOptions: ['NomiX BlueShield', 'NomiX Polar'], frameMaterial: 'TR90', frameShape: 'Round',
+    collections: ['nomirun'],
   },
   {
-    _id: '3', name: 'Nomi Game', slug: 'nomi-game', price: 89,
-    category: 'traditional', subcategory: 'gaming',
-    images: [{ url: '/images/product-nomi-game.jpg', alt: 'Nomi Game' }],
-    description: 'Built for gamers. Anti-glare coating, enhanced contrast optics, and zero-lag clarity.',
-    features: ['Anti-Glare', 'Enhanced Contrast', 'Zero-Lag'],
-    tags: ['gaming', 'anti-glare'],
-    lensOptions: ['Gaming Optimized'], frameMaterial: 'Titanium', frameShape: 'Aviator',
-    collections: ['pro-gamer'],
+    _id: '9', name: 'Run Elite', slug: 'nomi-run-elite', price: 109,
+    category: 'traditional', subcategory: 'driving', series: 'NOMIRUN', nomix: ['Contrast', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Run Elite' }],
+    description: 'Triathlon flagship — titanium frame at 17g with NomiX Contrast for trail and road. Featherlight, unbreakable, race-ready.',
+    features: ['Titanium 17g', 'NomiX Contrast', 'Rx Optional', '3-Year Warranty'],
+    tags: ['running', 'triathlon', 'titanium'],
+    lensOptions: ['NomiX Contrast Trail', 'NomiX Contrast Road'], frameMaterial: 'Titanium', frameShape: 'Wrap',
+    collections: ['nomirun'],
+  },
+
+  // ═══ NOMIVELO — 骑行系列 ═══
+  {
+    _id: '6', name: 'Velo', oldName: 'Drive', slug: 'nomi-drive', price: 69,
+    category: 'traditional', subcategory: 'driving', series: 'NOMIVELO', nomix: ['Polar', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Velo' }],
+    description: 'Entry road cycling glasses with NomiX Polar polarized lenses, UV400 protection, and anti-slip nose pads.',
+    features: ['Polarized', 'UV400', 'Anti-Slip Nose', 'Ventilation'],
+    tags: ['cycling', 'polarized', 'entry'],
+    lensOptions: ['NomiX Polar', 'NomiX BlueShield'], frameMaterial: 'TR90', frameShape: 'Wrap',
+    collections: ['nomivelo'],
   },
   {
-    _id: '4', name: 'Nomi Shade', slug: 'nomi-shade', price: 59,
-    category: 'traditional', subcategory: 'sunglasses',
-    images: [{ url: '/images/product-nomi-shade.jpg', alt: 'Nomi Shade' }],
-    description: 'Fashion-forward sunglasses with polarized lenses and UV400 protection.',
+    _id: '10', name: 'Velo Race', slug: 'nomi-velo-race', price: 99,
+    category: 'traditional', subcategory: 'driving', series: 'NOMIVELO', nomix: ['Polar', 'Contrast', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Velo Race' }],
+    description: 'Aero race glasses — polarized optics with ventilation anti-fog and wind-tunnel-optimized frame. Built for the peloton.',
+    features: ['Aero Frame', 'Vent Anti-Fog', 'NomiX Polar', 'SwapKit Compatible'],
+    tags: ['cycling', 'race', 'aero'],
+    lensOptions: ['NomiX Polar', 'NomiX Contrast Road'], frameMaterial: 'TR90', frameShape: 'Wrap',
+    collections: ['nomivelo'],
+  },
+  {
+    _id: '11', name: 'Velo Pro', slug: 'nomi-velo-pro', price: 129,
+    category: 'traditional', subcategory: 'driving', series: 'NOMIVELO', nomix: ['Adaptive', 'Polar', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Velo Pro' }],
+    description: 'Flagship cycling glasses with NomiX Adaptive photochromic + Polar combination. One lens, every light condition. Rx available.',
+    features: ['NomiX Adaptive', 'Polarized', 'Rx Optional', '3-Year Warranty'],
+    tags: ['cycling', 'adaptive', 'flagship'],
+    lensOptions: ['NomiX Adaptive', 'NomiX Polar'], frameMaterial: 'Titanium', frameShape: 'Wrap',
+    collections: ['nomivelo'],
+  },
+
+  // ═══ NOMIGLACIER — 全天候自适应旗舰系列 ═══
+  {
+    _id: '12', name: 'Glacier One', slug: 'nomi-glacier-one', price: 139,
+    category: 'traditional', subcategory: 'sunglasses', series: 'NOMIGLACIER', nomix: ['Adaptive', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Glacier One' }],
+    description: 'The flagship. NomiX Adaptive photochromic with Cat 0-3 range, Trivex in-mold technology, 25-second switching. Never swap lenses again.',
+    features: ['NomiX Adaptive Cat 0-3', 'Trivex In-Mold', '25s Switch', 'Double Warranty'],
+    tags: ['adaptive', 'flagship', 'all-weather'],
+    lensOptions: ['NomiX Adaptive', 'NomiX Polar'], frameMaterial: 'Titanium', frameShape: 'Wrap',
+    collections: ['nomiglacier'],
+  },
+  {
+    _id: '13', name: 'Glacier Shield', slug: 'nomi-glacier-shield', price: 119,
+    category: 'traditional', subcategory: 'sunglasses', series: 'NOMIGLACIER', nomix: ['Adaptive', 'Polar', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Glacier Shield' }],
+    description: 'Photochromic + polarized in one lens. Ski, climb, ride, commute — Glacier Shield adapts to every adventure.',
+    features: ['Adaptive + Polar', 'UV400', 'All-Weather', '3-Year Warranty'],
+    tags: ['adaptive', 'polarized', 'all-weather'],
+    lensOptions: ['NomiX Adaptive', 'NomiX Polar'], frameMaterial: 'TR90', frameShape: 'Shield',
+    collections: ['nomiglacier'],
+  },
+
+  // ═══ NOMIDIGITAL — 数字生活系列 ═══
+  {
+    _id: '3', name: 'Digital Game', oldName: 'Game', slug: 'nomi-game', price: 89,
+    category: 'traditional', subcategory: 'gaming', series: 'NOMIDIGITAL', nomix: ['BlueShield', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Digital Game' }],
+    description: 'Esports eyewear with NomiX BlueShield blue light filtering, wraparound coverage, and anti-slip temple grips.',
+    features: ['Blue Light Filter', 'Wraparound', 'Anti-Slip Temples', 'Low Distortion'],
+    tags: ['gaming', 'blueshield', 'esports'],
+    lensOptions: ['NomiX BlueShield'], frameMaterial: 'TR90', frameShape: 'Wrap',
+    collections: ['nomidigital'],
+  },
+  {
+    _id: '4', name: 'Digital Shade', oldName: 'Shade', slug: 'nomi-shade', price: 59,
+    category: 'traditional', subcategory: 'sunglasses', series: 'NOMIDIGITAL', nomix: ['Polar', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Digital Shade' }],
+    description: 'Fashion sun with polarized NomiX Polar lenses and gradient tint. Urban commute style meets full sun defense.',
     features: ['Polarized', 'UV400', 'Gradient Tint'],
-    tags: ['sunglasses', 'polarized'],
-    lensOptions: ['Polarized', 'Gradient'], frameMaterial: 'Acetate', frameShape: 'Cat-Eye',
-    collections: ['street-style'],
+    tags: ['sunglasses', 'polarized', 'lifestyle'],
+    lensOptions: ['NomiX Polar', 'NomiX BlueShield'], frameMaterial: 'Acetate', frameShape: 'Cat-Eye',
+    collections: ['nomidigital'],
   },
   {
-    _id: '5', name: 'Nomi Lite', slug: 'nomi-lite', price: 39, compareAtPrice: 59,
-    category: 'traditional', subcategory: 'blue-light',
-    images: [{ url: '/images/product-nomi-lite.jpg', alt: 'Nomi Lite' }],
-    description: 'Affordable blue light protection without compromise. Lightweight frames, essential filtering.',
-    features: ['Blue Light', 'Lightweight', 'Entry Level'],
-    tags: ['blue-light', 'lightweight', 'entry'],
-    lensOptions: ['Blue Light'], frameMaterial: 'TR90', frameShape: 'Round',
-    collections: ['digital-nomad'],
+    _id: '5', name: 'Digital Lite', oldName: 'Lite', slug: 'nomi-lite', price: 39, compareAtPrice: 59,
+    category: 'traditional', subcategory: 'blue-light', series: 'NOMIDIGITAL', nomix: ['BlueShield'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'Digital Lite' }],
+    description: 'The entry to NomiX optics — blue light filtering with UV400 at an unbeatable price. Your first professional pair.',
+    features: ['Blue Light', 'UV400', 'Lightweight', 'Entry Level'],
+    tags: ['blue-light', 'entry', 'student'],
+    lensOptions: ['NomiX BlueShield'], frameMaterial: 'TR90', frameShape: 'Round',
+    collections: ['nomidigital'],
+  },
+
+  // ═══ AI 系列 ═══
+  {
+    _id: '7', name: 'AI One', slug: 'nomi-ai-one', price: 139,
+    category: 'ai', subcategory: 'ai', series: 'AI', nomix: ['BlueShield'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'AI One' }],
+    description: 'Smart living glasses — AI assistant, real-time translation, open-ear audio, and NomiX BlueShield all day.',
+    features: ['AI Assistant', 'Real-time Translation', 'Open-Ear Audio', '14h Battery'],
+    tags: ['ai', 'assistant', 'translation'],
+    lensOptions: ['NomiX BlueShield'], frameMaterial: 'TR90', frameShape: 'Wayfarer',
+    collections: ['ai'],
   },
   {
-    _id: '6', name: 'Nomi Drive', slug: 'nomi-drive', price: 69,
-    category: 'traditional', subcategory: 'driving',
-    images: [{ url: '/images/product-nomi-drive.jpg', alt: 'Nomi Drive' }],
-    description: 'Night driving optimized eyewear. Anti-glare coating cuts headlight halos by 70%.',
-    features: ['Anti-Glare', 'Yellow Tint', 'UV400'],
-    tags: ['driving', 'anti-glare'],
-    lensOptions: ['Anti-Glare', 'Yellow Tint'], frameMaterial: 'Titanium', frameShape: 'Rectangle',
-    collections: ['night-driver'],
+    _id: '8', name: 'AI Sport', slug: 'nomi-ai-sport', price: 179,
+    category: 'ai', subcategory: 'ai', series: 'AI', nomix: ['Contrast', 'Guard'],
+    images: [{ url: '/images/logo-icon.jpg', alt: 'AI Sport' }],
+    description: 'Smart sports glasses — live performance HUD, voice coaching, and NomiX Contrast optics for the athlete.',
+    features: ['Performance HUD', 'Voice Coach', 'Live Stats', 'NomiX Contrast'],
+    tags: ['ai', 'sports', 'hud'],
+    lensOptions: ['NomiX Contrast Road', 'NomiX Contrast Trail'], frameMaterial: 'TR90', frameShape: 'Wrap',
+    collections: ['ai'],
   },
-  {
-    _id: '7', name: 'Nomi Vision Pro', slug: 'nomi-vision-pro', price: 299,
-    category: 'ai', subcategory: 'ai',
-    images: [{ url: '/images/product-nomi-vision-pro.jpg', alt: 'Nomi Vision Pro' }],
-    description: 'Next-gen XR smart glasses with spatial computing, gesture control, and a 120" virtual display. Powered by the Nomi Neural Engine.',
-    features: ['Spatial Computing', 'Gesture Control', '120" Virtual Display', 'Neural Engine'],
-    tags: ['ai', 'xr', 'spatial-computing'],
-    lensOptions: ['XR Optics'], frameMaterial: 'Magnesium Alloy', frameShape: 'Wrap',
-    collections: ['ai-collection'],
-  },
-  {
-    _id: '8', name: 'Nomi Vision Lite', slug: 'nomi-vision-lite', price: 199,
-    category: 'ai', subcategory: 'ai',
-    images: [{ url: '/images/product-nomi-vision-lite.jpg', alt: 'Nomi Vision Lite' }],
-    description: 'Affordable AI smart glasses with real-time translation, voice assistant, and all-day blue light protection.',
-    features: ['Real-time Translation', 'Voice Assistant', 'Blue Light', '14h Battery'],
-    tags: ['ai', 'translation', 'assistant'],
-    lensOptions: ['Smart Display'], frameMaterial: 'TR90', frameShape: 'Wayfarer',
-    collections: ['ai-collection'],
-  },
+];
+
+// NomiX™ Optics technology platform
+export const nomixTech: { id: NomixTech; name: string; type: string; desc: string; icon: string }[] = [
+  { id: 'Adaptive', name: 'NomiX™ Adaptive', type: 'Photochromic', desc: 'Cat 0-3 range, Trivex in-mold. 25-second switching — never swap lenses again.', icon: '🌗' },
+  { id: 'Contrast', name: 'NomiX™ Contrast', type: 'Contrast Boost', desc: 'Filters spectral crossover for terrain detail. Road / Trail dual variants.', icon: '⛰️' },
+  { id: 'Polar', name: 'NomiX™ Polar', type: 'Polarized', desc: 'Eliminates glare from road, water, and snow. True color returns.', icon: '🕶️' },
+  { id: 'BlueShield', name: 'NomiX™ BlueShield', type: 'Blue Light + UV400', desc: '40% blue light filter + 100% UVA/UVB/UVC. Built for the digital life.', icon: '💻' },
+  { id: 'Guard', name: 'NomiX™ Guard', type: 'Nano Coating', desc: 'Anti-fog (200% standard) + scratch + hydrophobic. 3 years like new.', icon: '🛡️' },
+];
+
+// NomiX™ SwapKit lens sets
+export const swapKits = [
+  { id: 'road', name: 'SwapKit Road', price: 49, lenses: ['NomiX Polar', 'NomiX Contrast Road', 'Clear'], desc: 'For road cyclists — glare, contrast, and night clarity.' },
+  { id: 'trail', name: 'SwapKit Trail', price: 49, lenses: ['NomiX Contrast Trail', 'NomiX Polar', 'Clear'], desc: 'For trail and MTB — terrain texture in every light.' },
+  { id: 'allday', name: 'SwapKit All-Day', price: 59, lenses: ['NomiX Adaptive', 'NomiX BlueShield', 'Clear'], desc: 'For commuters — one kit from screen to street.' },
 ];
 
 export interface BlogPost {
@@ -109,5 +190,5 @@ export const mockPosts: BlogPost[] = [
   { _id: 'b3', title: 'Spatial Computing in 2026: Beyond the Hype', slug: 'spatial-computing-2026', excerpt: 'How XR smart glasses are quietly reshaping how we work, game, and connect.', body: '', category: 'ai', author: 'Alex Rivera', publishedAt: '2026-07-10', coverImage: { url: '' }, tags: ['ai', 'xr', 'spatial-computing'] },
   { _id: 'b4', title: 'Digital Eye Strain Is Costing You Sleep', slug: 'digital-eye-strain-sleep', excerpt: 'That midnight scroll is doing more damage than you think.', body: '', category: 'eye-health', author: 'Dr. Sarah Chen', publishedAt: '2026-06-30', coverImage: { url: '' }, tags: ['eye-health', 'sleep'] },
   { _id: 'b5', title: 'Photochromic Lenses: The Complete 2026 Guide', slug: 'photochromic-lenses-guide', excerpt: 'Auto-tinting lenses have come a long way. Here is everything you need to know.', body: '', category: 'technology', author: 'Nomiwear Team', publishedAt: '2026-06-18', coverImage: { url: '' }, tags: ['technology', 'lenses'] },
-  { _id: 'b6', title: 'Nothing Beats This Combo: XR Glasses + Neckband', slug: 'nothing-beats-xr-combo', excerpt: 'The Viture Pro XR + neckband combo proves that wearable computing has arrived.', body: '', category: 'ai', author: 'Alex Rivera', publishedAt: '2026-06-05', coverImage: { url: '' }, tags: ['ai', 'xr', 'viture'] },
+  { _id: 'b6', title: 'NomiX Adaptive: Never Swap Lenses Again', slug: 'nomix-adaptive-never-swap', excerpt: 'Inside our flagship photochromic technology — how Cat 0-3 Trivex lenses work.', body: '', category: 'technology', author: 'Nomiwear Team', publishedAt: '2026-06-05', coverImage: { url: '' }, tags: ['nomix', 'adaptive', 'photochromic'] },
 ];
