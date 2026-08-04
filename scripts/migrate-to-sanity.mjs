@@ -15,6 +15,21 @@
 
 import { createClient } from '@sanity/client';
 
+// Load .env.local manually (Node doesn't parse .env natively)
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+try {
+  const envPath = join(__dirname, '..', '.env.local');
+  const lines = readFileSync(envPath, 'utf8').split('\n');
+  for (const line of lines) {
+    const match = line.trim().match(/^([A-Z_]+)=(.*)$/);
+    if (match && !process.env[match[1]]) process.env[match[1]] = match[2].trim();
+  }
+} catch { /* no .env.local — rely on process env */ }
+
 const projectId = process.env.SANITY_PROJECT_ID || 'cow9sc92';
 const dataset = process.env.SANITY_DATASET || 'production';
 const apiVersion = '2024-01-01';
@@ -27,7 +42,7 @@ if (!token) {
 
 const client = createClient({ projectId, dataset, apiVersion, token, useCdn: false });
 
-const { mockProducts, mockPosts } = await import('../src/lib/mockData.ts');
+const { mockProducts, mockPosts } = await import('./mockData.mjs');
 
 // ── helpers ──
 async function slugExists(type, slug) {
