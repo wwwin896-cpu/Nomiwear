@@ -20,6 +20,24 @@ if (!product) return Astro.redirect('/products');
 
 const basePrice = product.price;
 
+// ── Product SEO metadata (from eyewear-copy-v2.md §6) ──
+const seoMap = {
+  'nomi-lite': { title: 'Nomiwear Digital Lite TR90 Blue Light Glasses 21g | UV400', desc: '21g TR90 blue light glasses with UV400, 1.56 index lens and anti-scratch coating. 138□16-140 fit for narrow-medium faces. Office comfort under $40.' },
+  'nomi-shade': { title: 'Nomiwear Digital Shade Polarized Sunglasses UV400 | Mirrored Options', desc: 'Polarized 1.58 UV400 sunglasses in a 24g TR90 frame, 140□18-142. Stainless hinges, hydrophobic coating, mirrored tints. Neutral fit for most faces.' },
+  'nomi-game': { title: 'Nomiwear Digital Game Blue Light Gaming Glasses Wraparound', desc: 'Wraparound gaming glasses, 26g, NomiX BlueShield lens filtering 40% blue light with dual anti-glare. 136□18-135 fit. Built for late-night sessions.' },
+  'nomi-air': { title: 'Nomiwear Run Lite 19g Ultra-Light Running Glasses Blue Light', desc: '19g TR90 running and desk glasses, 134□16-138 narrow-medium fit. 1.56 UV400 blue light lens, silicone nose pads. Forget they\'re on.' },
+  'nomi-one-pro': { title: 'Nomiwear Run Pro Rx-Ready Sports Glasses -8.00 | Contrast Road', desc: 'Rx-capable TR90 sports glasses to -8.00 (1.60/1.67 index), NomiX Contrast Road lens 1.58 UV400. 138□17-140, adjustable temples. Ride-to-desk one pair.' },
+  'nomi-run-elite': { title: 'Nomiwear Run Elite Beta-Titanium Trail Glasses 17g | Trivex', desc: '17g beta-titanium trail running glasses with Trivex 1.53 NomiX Contrast Trail lens, UV400. 136□16-138. Impact-resistant, Rx to -6.00.' },
+  'nomi-drive': { title: 'Nomiwear Velo Cycling Glasses Polarized UV400 Anti-Fog', desc: 'Entry cycling glasses, 25g TR90, NomiX Polar 1.58 UV400 anti-fog lens. 140□16-135 wide fit, sweat-grip temples, ventilated channels.' },
+  'nomi-velo-race': { title: 'Nomiwear Velo Race Aero Cycling Glasses 28g Polarized Rx', desc: '142□18-145 aero TR90 cycling frame, 28g, NomiX Polar lens 1.58 UV400 anti-fog. Ventilated temples, Rx to -6.00 at 1.60. For aero tuck riding.' },
+  'nomi-velo-pro': { title: 'Nomiwear Velo Pro Photochromic Cycling Glasses Cat 0-3', desc: 'NomiX Adaptive photochromic cycling glasses, 1.59 polycarbonate UV400, 85% to 15% VLT in 25s. 26g TR90, Rx to -6.00. Dawn-to-dark one pair.' },
+  'nomi-glacier-shield': { title: 'Nomiwear Glacier Shield Adaptive Polarized Glasses Trivex', desc: 'Photochromic + polarized Trivex 1.60 lens, Cat 0-3, UV400. 27g TR90 wide fit 142□18-142 with clip-on side shields. Ski, glacier, coastal.' },
+  'nomi-glacier-one': { title: 'Nomiwear Glacier One Adaptive Pro Glasses Lifetime Lens', desc: 'Fastest NomiX Adaptive Pro lens, Trivex 1.60, Cat 0-3 UV400, 18s darkening. 24g TR90 + titanium hinge. Lifetime lens warranty. Rx to -6.00.' },
+  'nomi-ai-one': { title: 'Nomiwear AI One Smart Glasses Open-Ear Assistant 32g', desc: '32g smart glasses with open-ear speaker, 8MP field-of-view camera, AI assistant. NomiX BlueShield 1.56 UV400, 8h battery, magnetic USB-C charging.' },
+  'nomi-ai-sport': { title: 'Nomiwear AI Sport Smart Cycling Glasses HUD Cadence', desc: '30g sports glasses with heads-up display for cadence, speed, heart rate. NomiX Polar 1.58 UV400 anti-fog, IMU + barometer, 10h battery.' },
+};
+const seo = seoMap[product.slug] || { title: `${product.name} | Nomiwear`, desc: product.description?.slice(0, 150) || '' };
+
 // Eyewear-specific size data (frame width / bridge / temple / weight)
 const sizes = [
   { label: 'Frame Width', value: '142mm', hint: 'Overall frame width — compare with your current pair.' },
@@ -57,7 +75,7 @@ const trustBadges = [
 ];
 ---
 
-<BaseLayout>
+<BaseLayout title={`${seo.title}`} description={seo.desc}>
   <div class="bg-bg-alt dark:bg-dark-bg w-full overflow-x-hidden">
     <div class="max-w-[1200px] mx-auto px-4 pt-24 pb-4">
       <nav class="text-xs text-text-secondary dark:text-dark-text2">

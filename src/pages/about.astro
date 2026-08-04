@@ -4,20 +4,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout>
   <div class="bg-white w-full overflow-x-hidden">
-    <section class="max-w-2xl mx-auto px-6 pt-28 pb-20 text-center">
-      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-12">About Nomiwear</h1>
+    <section class="max-w-2xl mx-auto px-6 pt-28 pb-20">
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-center mb-12">Why Nomiwear Started With a Pair of Glasses That Wouldn't Stay Put</h1>
       <div class="space-y-6 text-text-secondary leading-relaxed text-base">
-        <p>Nomiwear was born from a simple realisation: the 10+ hours we spend in front of screens every day deserve better eyewear. In 2024, our founder — a software engineer — set out to build frames that perform as beautifully as they look.</p>
-        <p>We combine aerospace-grade titanium with advanced lens technology to create eyewear that is lightweight, protective, and designed for the digital generation — from everyday blue light glasses to AI-powered smart glasses.</p>
-        <p>Since launch, we have shipped over 50,000 pairs across 40+ countries. Our mission is simple: help you see better, feel better, and look great doing it.</p>
+        <p>I spent eight years working in eyewear manufacturing in southern China — first on the assembly line floor, then in product engineering. I've bent thousands of temples, balanced thousands of lenses on edgers, and watched hundreds of thousands of frames come off the line. What I noticed was a gap nobody was filling.</p>
+        <p>The sports glasses we built for export were excellent at one thing: looking like sports glasses. They cost $180 retail, weighed 40 grams, and had lenses tuned for racing — but the people buying them didn't race. They commuted. They worked at desks for nine hours, then rode home in the same pair, then stared at a screen until midnight. And nobody made a frame that did all three well.</p>
+        <p>So in 2022 I left the factory floor and started Nomiwear with one rule: every frame has to pass what I call the "forget test" — you put it on, and within ten minutes you stop noticing it. That drives everything: the weight targets (every frame under 30g, most under 25g), the lens choices, even the hinge design. A hinge that wobbles after six months isn't a quality problem, it's a comfort problem — it changes how the frame sits on your nose, and then you notice it.</p>
+        <p>On the lens side, we didn't want to be another brand stacking coatings and calling it technology. So we built the NomiX lens system in partnership with a lens lab that normally supplies aviation optics: photochromic dye compounded into Trivex and polycarbonate bases, polarization laminated inside the lens instead of glued on, and anti-fog coatings we test at 200% of the industry standard's duration. Every production batch goes through the same three checks — a 48-hour salt-spray test on hinges, a 1,000-cycle flex test on temples, and a UV-exposure test that simulates two years of sunlight. If a batch fails any one of them, it doesn't ship.</p>
+        <p>Our factory is small, 40 people, and we keep it that way on purpose. We can't out-scale the big brands, so we out-test them. The frames you get have been bent, fogged, salted and sun-baked before you ever take them out of the box. That's the whole brand: nothing you'll ever notice, tested harder than anything you'll ever buy.</p>
+        <p class="text-text-primary font-medium">— Wei, founder, Nomiwear</p>
       </div>
     </section>
     <section class="bg-bg-alt px-6 py-20">
       <div class="max-w-3xl mx-auto grid sm:grid-cols-3 gap-10 text-center">
         {[
-          ['Science-first', 'Every lens technology is backed by clinical research.'],
-          ['Designed for life', 'Lightweight, durable frames that fit anywhere you go.'],
-          ['Honest pricing', 'Premium optics at fair prices. No markups, no gimmicks.'],
+          ['Every frame under 30g', 'Most under 25g — you will forget they are on.'],
+          ['Out-test, not out-scale', '48h salt-spray, 1,000-cycle flex, 2-year UV simulation on every batch.'],
+          ['NomiX lens system', 'Built with an aviation-optics lens lab. Dye compounded in, not coated on.'],
         ].map(([t, d]) => (
           <div>
             <h3 class="text-xl font-semibold mb-3">{t}</h3>

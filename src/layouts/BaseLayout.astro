@@ -5,6 +5,11 @@ import CartDrawer from '../components/CartDrawer.astro';
 import FloatingCart from '../components/FloatingCart.astro';
 import AbandonPopup from '../components/AbandonPopup.astro';
 import '../styles/global.css';
+
+const {
+  title = 'Nomiwear — Prescription Sports & Cycling Glasses | UV400 Blue Light Eyewear',
+  description = 'Prescription sports & cycling glasses with UV400 protection and blue light blocking. Virtual try-on, PD measurement, and worldwide shipping.',
+} = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -12,8 +17,12 @@ import '../styles/global.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nomiwear — Prescription Sports & Cycling Glasses | UV400 Blue Light Eyewear</title>
-    <meta name="description" content="Prescription sports & cycling glasses with UV400 protection and blue light blocking. Virtual try-on, PD measurement, and worldwide shipping." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nomiwear" />
     <link rel="icon" href="/logo-icon.jpg" />
     <script>
       // Apply theme + font size before paint (FOUC prevention)

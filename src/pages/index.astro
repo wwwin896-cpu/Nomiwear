@@ -26,11 +26,16 @@ const categories = [
   { label: 'Replacement Lenses', icon: '🔧', desc: 'Swap lenses, keep frames', href: '/products?cat=driving' },
 ];
 
+// ── Professional FAQ (from eyewear-copy-v2.md §4) ──
 const faqs = [
-  { q: 'How do I read my prescription?', a: 'The prescription has S (sphere), C (cylinder), and PD (pupillary distance). Upload it during checkout and we handle the rest.' },
-  { q: 'How do I measure my PD?', a: 'Use our free PD tool at /tools/pd — measure in 30 seconds with a standard card, no ruler needed.' },
-  { q: 'What if my glasses arrive damaged?', a: 'We replace any damaged item free within 30 days. Photos to support@nomiwear.com and a replacement ships within 48h.' },
-  { q: 'What is your return policy?', a: '30-day free returns, no questions asked. Refunds processed within 3 business days of receipt.' },
+  { q: 'How do I know what frame size to order?', a: 'Check the number on your current temple, like 140□18-142: lens width 140mm, bridge 18mm, temple 142mm. Compare the lens width with our specs — within 2-3mm is a safe match. No current frame? The quick rule: your frame should be roughly as wide as your face, and the bridge should sit on the nose without pinching or sliding. Our product pages list every size, and the Virtual Try-On measures your face width from a photo.' },
+  { q: 'How do I choose the right lens configuration?', a: 'Three questions decide it. (1) Prescription: yes → pick the Rx option and enter your numbers; no → clear, blue light, or tinted. (2) Light conditions: fixed (office, driving) → single-vision polarized or blue light; variable (riding at dawn and noon) → NomiX Adaptive photochromic Cat 0-3. (3) What matters most: glare-cut → Polar; digital comfort → BlueShield; terrain detail → Contrast. When in doubt, choose Adaptive — it covers the most situations.' },
+  { q: 'What data do I need to enter for prescription lenses?', a: 'SPH, CYL, AXIS, and PD for each eye (OD/OS separately). The form accepts both manual entry and a photo of your prescription. Our lens team verifies every Rx order before cutting; if anything looks off — a mistyped sign, an impossible CYL, a PD outside adult range — we email you to confirm. Nothing gets cut until you approve the correction.' },
+  { q: 'What\'s the returns and exchange policy?', a: '30 days from delivery, no questions, no restocking fee. Contact support for a prepaid label, send the glasses back in original condition, refund processed within 5 business days. Exchanges: tell us what you want instead and we cross-ship after the return is scanned, so you\'re not waiting two weeks. Lenses that have been Rx-cut are returnable only if the error is ours — we confirm every Rx before cutting precisely to keep this fair.' },
+  { q: 'How do the smart features on AI One / AI Sport work?', a: 'AI One: tap the right temple to summon the assistant, hold to capture a photo, and calls route through the open-ear speaker. Set-up takes about 5 minutes with the companion app. AI Sport: the HUD shows cadence, speed and heart rate (from a watch or chest strap); no phone needed during the ride. Both devices work fully offline except for the assistant and translation features, which need a network connection.' },
+  { q: 'What\'s the battery life?', a: 'AI One: 340mAh, about 8 hours with the assistant active, 12 hours as passive glasses with capture only. AI Sport: 360mAh, 10 hours tracking without the display, 6 hours with the HUD on. Both charge to full in about 45 minutes via the magnetic USB-C puck, and both hold charge for 30+ days on standby.' },
+  { q: 'What warranty applies?', a: 'All frames: 12 months on materials and workmanship. NomiX Adaptive lenses (Velo Pro, Glacier Shield, Glacier One): lifetime lens warranty — if the photochromic response fades, we replace the lens free. Batteries in AI models: 12 months, and the cells are user-replaceable, not glued in. Frame parts (temples, nose pads, hinges) are sold separately and most can be swapped at home in under a minute.' },
+  { q: 'How fast is shipping, and where do you ship?', a: 'In-stock frames ship within 24 hours from our warehouse; standard delivery is 5-10 business days worldwide with tracking. Rx and custom lens orders add 3-5 working days for the lab. Orders over $50 ship free. We currently ship to 30+ countries; if yours isn\'t listed at checkout, email info@nomiwear.com — for some regions we can arrange a quote.' },
 ];
 ---
 
@@ -232,6 +237,31 @@ const faqs = [
         <h2 class="text-lg md:text-xl font-bold mb-6">New Arrivals</h2>
         <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4">
           {traditional.slice(4, 8).map(p => <ProductCard product={p} compact />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 9.5 VERIFIED REVIEWS (from eyewear-copy-v2.md §5) ═══ -->
+    <section class="py-12 px-4 border-t border-border dark:border-dark-border">
+      <div class="max-w-[1200px] mx-auto">
+        <h2 class="text-lg md:text-xl font-bold text-center mb-2">Nomiwear &amp; Me</h2>
+        <p class="text-xs text-text-secondary dark:text-dark-text2 text-center mb-8">Verified buyers. Real specs. Unedited opinions.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            { name: 'Daniel R.', meta: '34, software engineer · Run Pro, Rx -3.50', body: 'Ordered with my Rx after my old pair finally gave up. The 1.60 index lenses came out way thinner than my last pair at the same prescription. Wore them 11 hours on a deadline day: no pressure marks above my ears. The wire-core temples bent to my head shape in about two minutes.' },
+            { name: 'Marta K.', meta: '41, trail runner · Run Elite', body: 'I\'m a heavy sweater and I\'ve burned through three pairs of running glasses in two years — nose pads always gave out. The titanium frame is 17g, I weighed it on my kitchen scale. Three months of trail runs and the pads are still intact, which is a first for me.' },
+            { name: 'Tomás L.', meta: '27, competitive cyclist · Velo Race', body: 'Cat 4 races, 4-hour training blocks, two seasons now. Dropped off the car roof, thrown in jersey pockets, run over once — still straight, still tight. Anti-fog holds through hard climbs at 6°C, which my previous $200 pair couldn\'t manage.' },
+            { name: 'Priya N.', meta: '31, UX designer · Digital Lite', body: 'Bought these as a "cheap desk pair" and they\'re now my main glasses. 21g — I forget they\'re on. The blue light filter is subtle enough that my color work in Figma hasn\'t suffered. 6 months in, the flex hinge is still springy. For $39 I expected them to feel cheap. They don\'t.' },
+            { name: 'Anders B.', meta: '38, bike commuter · Glacier Shield', body: 'I ride 45 minutes each way, dawn in winter, full sun in summer. This is my first photochromic pair and I was skeptical about the transition speed — 20 seconds from dark to clear sounds like marketing. It\'s not. Tunnel on the way home: clear before I reach the end of the platform.' },
+            { name: 'Sofia G.', meta: '29, remote worker + gamer · Digital Game', body: 'The wrap actually blocks the light from my second monitor that used to glare off my old lenses. Four-hour evening sessions and my eyes feel normal afterward, not sandpaper like before. The grip on the temples is real: I\'ve fallen asleep in them on the couch.' },
+          ].map(r => (
+            <div class="bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-xl p-5">
+              <div class="flex items-center gap-1 text-yellow-500 text-xs mb-2">★★★★★</div>
+              <p class="text-sm font-semibold text-text-primary dark:text-dark-text mb-0.5">{r.name}</p>
+              <p class="text-[10px] text-text-tertiary mb-3">{r.meta}</p>
+              <p class="text-xs text-text-secondary dark:text-dark-text2 leading-relaxed">"{r.body}"</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
