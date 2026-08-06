@@ -4,14 +4,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout>
   <div class="bg-white w-full overflow-x-hidden">
-    <section class="max-w-xl mx-auto px-6 pt-28 pb-20">
+    <!-- Support promise bar -->
+    <div class="bg-green/5 border-b border-green/20 text-center py-3 px-4">
+      <p class="text-xs text-text-secondary dark:text-dark-text2">
+        <span class="text-green font-semibold">Real humans answer every message</span> — typically within 24 hours, 7 days a week.
+      </p>
+    </div>
+    <section class="max-w-xl mx-auto px-6 pt-20 pb-20">
       <h1 class="text-2xl md:text-3xl font-bold mb-4 text-center">Contact us</h1>
       <p class="text-text-secondary text-center mb-12">Questions about our eyewear? Need help with an order? We are here.</p>
 
       <div class="space-y-6 text-center mb-12">
         <div>
-          <p class="text-xs text-text-secondary uppercase tracking-wide mb-1">Email</p>
-          <p class="font-medium">info@nomiwear.com</p>
+          <p class="text-xs text-text-secondary uppercase tracking-wide mb-1">Support</p>
+          <p class="font-medium"><a href="mailto:support@nomiwear.com" class="hover:text-cyan transition-colors no-underline">support@nomiwear.com</a></p>
+          <p class="text-[10px] text-text-tertiary mt-0.5">Replies within 24 hours, 7 days a week</p>
         </div>
         <div>
           <p class="text-xs text-text-secondary uppercase tracking-wide mb-1">Social</p>
@@ -19,7 +26,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
 
-      <form action="mailto:info@nomiwear.com" method="POST" enctype="text/plain" class="space-y-5">
+      <form action="mailto:support@nomiwear.com" method="POST" enctype="text/plain" class="space-y-5">
         <div>
           <label for="name" class="block text-xs text-text-secondary mb-2">Name</label>
           <input id="name" name="name" required class="w-full px-4 py-3 bg-bg-alt text-sm outline-none focus:border-cyan border-b border-border transition-colors" placeholder="Your name" />
