@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/icons/Icon.astro';
 import { fetchProducts, fetchPosts } from '../lib/sanity';
 import { nomixTech, swapKits } from '../lib/mockData';
 import type { Product, BlogPost } from '../lib/mockData';
@@ -182,6 +183,9 @@ const faqs = [
             </div>
           ))}
         </div>
+        <div class="text-center mt-8">
+          <a href="/nomix-tech" class="text-sm text-cyan font-semibold no-underline hover:opacity-80">Explore the NomiX™ Story &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -331,6 +335,13 @@ const faqs = [
         <div class="flex justify-center gap-4 mt-8 flex-wrap">
           <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" class="btn-primary no-underline">Follow @nomiwear</a>
           <a href="https://instagram.com/nomiwear" target="_blank" rel="noopener" class="px-8 py-3 rounded-full border border-border hover:border-cyan text-text-primary dark:text-dark-text transition-colors text-sm font-medium no-underline">Share your story &rarr;</a>
+        </div>
+        <!-- Live Instagram entry -->
+        <div class="text-center mt-6">
+          <a href="https://www.instagram.com/nomiwear/" target="_blank" rel="noopener" class="text-xs text-text-secondary dark:text-dark-text2 no-underline hover:text-cyan transition-colors inline-flex items-center gap-2">
+            <Icon name="glasses" size={14} class="text-cyan" />
+            Follow #NomiwearOnTheRoad live on Instagram
+          </a>
         </div>
       </div>
     </section>

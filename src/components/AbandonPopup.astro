@@ -1,13 +1,13 @@
-<!-- Abandoned-cart popup: 5% off first order, fires once after 8s on product pages -->
+<!-- Lead-magnet popup: 30s delay OR exit intent, guide download in exchange for email, 7-day suppression -->
 <div id="abandon-popup" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/40">
   <div class="bg-white dark:bg-dark-card rounded-2xl p-8 max-w-sm w-full mx-4 text-center shadow-2xl relative fade-in">
-    <button id="popup-close" class="absolute top-3 right-3 text-text-secondary hover:text-text-primary text-xl border-none bg-transparent cursor-pointer" aria-label="Close">&times;</button>
-    <div class="text-4xl mb-4">🎁</div>
-    <h3 class="text-lg font-bold mb-2">Wait — Get 5% Off!</h3>
-    <p class="text-sm text-text-secondary dark:text-dark-text2 mb-5">Your first order is waiting. Enter your email to unlock 5% off.</p>
+    <button id="popup-close" class="absolute top-3 right-3 text-text-secondary hover:text-text-primary text-xl border-none bg-transparent cursor-pointer min-h-[44px] min-w-[44px]" aria-label="Close">&times;</button>
+    <div class="text-4xl mb-4">📘</div>
+    <h3 class="text-lg font-bold mb-2">Get the Free 2026 Sports Eyewear Buying Guide</h3>
+    <p class="text-sm text-text-secondary dark:text-dark-text2 mb-5">Face shapes, lens types, Rx terms, and fit mistakes to avoid — 30 pages, written by our lens lab. Plus a 10% first-order code inside.</p>
     <form id="popup-form" class="flex flex-col gap-3">
-      <input type="email" required placeholder="Your email" class="w-full px-4 py-3 bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-lg text-sm outline-none focus:border-cyan transition-colors" />
-      <button type="submit" class="btn-primary w-full border-none cursor-pointer">Get My 5% Code</button>
+      <input type="email" required placeholder="Your email" class="w-full px-4 py-3 min-h-[44px] bg-bg-alt dark:bg-dark-elevated border border-border dark:border-dark-border rounded-lg text-sm outline-none focus:border-cyan transition-colors" />
+      <button type="submit" class="btn-primary w-full border-none cursor-pointer">Send Me the Free Guide</button>
     </form>
     <p class="text-[10px] text-text-tertiary mt-3">No spam. Unsubscribe anytime.</p>
   </div>
@@ -15,21 +15,42 @@
 
 <script>
   (function () {
-    if (localStorage.getItem('nw-popup-shown')) return;
+    const SUPPRESS_KEY = 'nw-popup-suppressed';
+    const LAST_KEY = 'nw-popup-shown';
+    // 7-day suppression after close/submit
+    const last = localStorage.getItem(LAST_KEY);
+    if (last && Date.now() - Number(last) < 7 * 24 * 3600 * 1000) return;
+
     // Only on product/listing pages
     const isProductPage = location.pathname.includes('/products') || location.pathname.includes('/ai-glasses');
     if (!isProductPage) return;
+
     const popup = document.getElementById('abandon-popup');
     const close = document.getElementById('popup-close');
-    const show = () => { popup?.classList.remove('hidden'); popup?.classList.add('flex'); localStorage.setItem('nw-popup-shown', '1'); };
+    let shown = false;
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      popup?.classList.remove('hidden');
+      popup?.classList.add('flex');
+      localStorage.setItem(LAST_KEY, String(Date.now()));
+    };
     const hide = () => { popup?.classList.add('hidden'); popup?.classList.remove('flex'); };
-    setTimeout(show, 8000);
+
+    // Trigger 1: 30-second delay
+    setTimeout(show, 30000);
+    // Trigger 2: exit intent (mouse leaves viewport top)
+    document.addEventListener('mouseout', (e) => {
+      if (!e.relatedTarget && e.clientY <= 0) show();
+    });
+
     close?.addEventListener('click', hide);
     popup?.addEventListener('click', (e) => { if (e.target === popup) hide(); });
     document.getElementById('popup-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       hide();
-      alert('Code: NOMI5 — 5% off your first order!');
+      localStorage.setItem('nw-popup-suppressed', '1');
+      alert('✓ Guide on its way to your inbox — code NOMI10 inside!');
     });
   })();
 </script>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/icons/Icon.astro';
+
+const techs = [
+  {
+    id: 'Adaptive',
+    name: 'NomiX™ Adaptive',
+    type: 'Photochromic',
+    scene: 'The Tunnel Test',
+    img: '/images/scenes/nomix-adaptive-tunnel.jpg',
+    story: 'You drop into a tunnel on a dawn ride. Day is darkening. In 18 seconds your lens shifts from Cat 0 clear to Cat 3 — 85% to 15% light transmission — then clears again in under a minute when you emerge. One lens, every light.',
+    specs: 'Cat 0-3 · Trivex in-mold · 18s darken / 95s clear · UV400',
+  },
+  {
+    id: 'Contrast',
+    name: 'NomiX™ Contrast',
+    type: 'Contrast Boost',
+    scene: 'The Gravel Test',
+    img: '/images/scenes/nomix-contrast-road.jpg',
+    story: 'Same road, two lenses. Standard lens flattens browns and reds — gravel and roots vanish into the trail. Contrast lifts the spectral crossover, and the texture snaps back: you see the line between rideable and wrecked a full second earlier.',
+    specs: 'Road & Trail variants · spectral crossover filter · UV400',
+  },
+  {
+    id: 'Polar',
+    name: 'NomiX™ Polar',
+    type: 'Polarized',
+    scene: 'The Glare Test',
+    img: '/images/scenes/nomix-contrast-road.jpg',
+    story: 'The reflection band off wet asphalt and car windshields is not light — it is noise. Polarization layers inside the laminate (not glued on) kill the glare band while keeping the road ahead. Cutting the lens for a prescription does not destroy the filter.',
+    specs: 'Laminated polarization · UV400 · 20% VLT',
+  },
+  {
+    id: 'BlueShield',
+    name: 'NomiX™ BlueShield',
+    type: 'Blue Light + UV400',
+    scene: 'The 11PM Test',
+    img: '/images/scenes/nomix-adaptive-snow.jpg',
+    story: 'It is 11PM and your screen is still on. BlueShield filters 40% of the 400-455nm band — the wavelengths that suppress melatonin — while keeping color rendition neutral enough for design work. Your eyes stop pretending it is daytime.',
+    specs: '40% HEV filter · neutral color · UV400',
+  },
+  {
+    id: 'Guard',
+    name: 'NomiX™ Guard',
+    type: 'Nano Coating',
+    scene: 'The Weather Test',
+    img: '/images/scenes/nomix-adaptive-snow.jpg',
+    story: 'Fog, scratches, rain. Guard is a triple nano-coating tested at 200% of the industry standard duration — anti-fog that survives hard climbs at 6°C, a scratch layer that shrugs off jersey pockets, and a hydrophobic top coat that sheds rain in sheets.',
+    specs: 'Anti-fog 200% standard · scratch · hydrophobic',
+  },
+];
+---
+
+<BaseLayout title="NomiX™ Optics — One Lens Platform. Every Condition." description="The NomiX™ lens system: Adaptive photochromic, Contrast, Polar, BlueShield, and Guard. Built with an aviation-optics lab — one platform for every environment.">
+  <div class="bg-bg-alt dark:bg-dark-bg w-full overflow-x-hidden">
+    <section class="pt-24 pb-12 text-center px-4">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-cyan/10 text-cyan mb-4">NOMIX™ OPTICS</span>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">One Lens Platform.<br /><span class="gradient-text">Every Condition.</span></h1>
+      <p class="text-sm text-text-secondary dark:text-dark-text2 max-w-lg mx-auto">Five engineered systems, one pair of glasses. Stop buying one pair per light condition — this is the lens system built for people who move.</p>
+    </section>
+
+    {techs.map((t, i) => (
+      <section class={`py-14 px-4 border-t border-border dark:border-dark-border ${i % 2 === 1 ? 'bg-white dark:bg-dark-card' : ''}`}>
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+          <div class={`${i % 2 === 1 ? 'md:order-2' : ''}`}>
+            <div class="relative aspect-[16/9] bg-white dark:bg-dark-card border border-border dark:border-dark-border rounded-2xl overflow-hidden flex items-center justify-center">
+              <img src={t.img} alt={t.scene} class="w-full h-full object-cover opacity-70" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling?.classList.remove('hidden');" />
+              <div class="hidden absolute inset-0 flex items-center justify-center text-3xl">🔬</div>
+            </div>
+            <p class="text-[10px] text-text-tertiary text-center mt-2 uppercase tracking-wide">{t.scene}</p>
+          </div>
+          <div class={i % 2 === 1 ? 'md:order-1' : ''}>
+            <div class="flex items-center gap-2 mb-3">
+              <Icon name="lens" size={18} class="text-cyan" />
+              <p class="text-[10px] text-cyan font-bold uppercase tracking-widest">{t.type}</p>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">{t.name}</h2>
+            <p class="text-sm text-text-secondary dark:text-dark-text2 leading-relaxed mb-4">{t.story}</p>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-dark-elevated border border-border dark:border-dark-border text-xs text-text-secondary dark:text-dark-text2">
+              <Icon name="shield" size={12} class="text-green" /> {t.specs}
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="py-16 px-4 border-t border-border dark:border-dark-border text-center">
+      <h2 class="text-xl md:text-2xl font-bold mb-3">Built with an aviation-optics lab</h2>
+      <p class="text-sm text-text-secondary dark:text-dark-text2 max-w-lg mx-auto mb-8">Photochromic dye compounded into the lens base. Polarization laminated inside, not glued on. Every production batch salt-sprayed, flex-tested, and UV-simulated for two years.</p>
+      <a href="/products" class="btn-primary no-underline">Shop NomiX Glasses</a>
+    </section>
+  </div>
+</BaseLayout>
